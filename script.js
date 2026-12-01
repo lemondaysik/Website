@@ -234,7 +234,7 @@ function init3DTilt() {
     });
 }
 
-let animationFrameId;
+let animationFrameId = null;
 let particleType = 'snow';
 let particlesArray = [];
 let mouse = { x: null, y: null, radius: 150 };
@@ -390,8 +390,13 @@ function initParticles() {
         animationFrameId = requestAnimationFrame(animate);
     }
 
-    initParticleArray();
-    animate();
+    function startAnimation() {
+        if (animationFrameId) cancelAnimationFrame(animationFrameId);
+        initParticleArray();
+        animate();
+    }
+
+    startAnimation();
 
     let pressTimer;
     let isLongPress = false;
@@ -435,9 +440,7 @@ function initParticles() {
             else particleToggle.innerText = '🚫';
 
             if (particleType !== 'off') {
-                initParticleArray();
-                if (animationFrameId) cancelAnimationFrame(animationFrameId);
-                animate();
+                startAnimation();
             } else {
                 if (animationFrameId) cancelAnimationFrame(animationFrameId);
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -445,6 +448,10 @@ function initParticles() {
             menu.classList.remove('active');
         });
     });
+
+    window.startAnimation = startAnimation;
+    window.getParticleType = () => particleType;
+    window.setParticleType = (type) => { particleType = type; };
 }
 
 function initKonamiCode() {
@@ -492,11 +499,13 @@ function initNewYearToggle() {
             document.body.classList.add('dark-mode');
             document.getElementById('theme-toggle').innerText = '☀️';
             
-            particleType = 'snow';
+            window.setParticleType('snow');
             particleToggle.innerText = '❄️';
-            if (animationFrameId) cancelAnimationFrame(animationFrameId);
-            initParticleArray();
-            animate(); 
+            window.startAnimation();
+            
+            const menuButtons = document.querySelectorAll('.particle-menu button');
+            menuButtons.forEach(b => b.classList.remove('active'));
+            document.querySelector('.particle-menu button[data-type="snow"]').classList.add('active');
         } else {
             garland.style.display = 'none';
             winterFooter.style.display = 'none';
