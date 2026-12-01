@@ -192,7 +192,7 @@ function startTypewriter(lang = 'ru') {
 
     function typeWriter() {
         if (i < text.length) {
-            textSpan.innerText += text.charAt(i);
+            textSpan.innerHTML += text.charAt(i).replace(' ', '&nbsp;');
             i++;
             setTimeout(typeWriter, speed);
         } else {
@@ -209,15 +209,11 @@ function typewriterEffect(elementId, text, isHtml = false) {
     
     element.innerHTML = '';
     let i = 0;
-    const speed = 60; 
+    const speed = 50; 
     
     function typeWriter() {
         if (i < text.length) {
-            if (isHtml) {
-                element.innerHTML += text.charAt(i);
-            } else {
-                element.innerText += text.charAt(i);
-            }
+            element.innerHTML += text.charAt(i).replace(' ', '&nbsp;');
             i++;
             setTimeout(typeWriter, speed);
         }
