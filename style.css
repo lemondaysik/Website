@@ -62,25 +62,6 @@ body {
     pointer-events: none;
 }
 
-#cursor-glow {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 400px;
-    height: 400px;
-    background: radial-gradient(circle, rgba(255, 0, 0, 0.15) 0%, transparent 60%);
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: -1;
-    transform: translate(-50%, -50%);
-    transition: opacity 0.3s;
-    will-change: transform;
-}
-
-body.new-year-mode #cursor-glow {
-    background: radial-gradient(circle, rgba(244, 63, 94, 0.15) 0%, transparent 60%);
-}
-
 .custom-cursor {
     width: 20px;
     height: 20px;
@@ -91,7 +72,6 @@ body.new-year-mode #cursor-glow {
     z-index: 9999;
     transform: translate(-50%, -50%);
     transition: width 0.2s, height 0.2s, background-color 0.2s, border-color 0.5s;
-    box-shadow: 0 0 10px var(--primary-color);
 }
 
 .custom-cursor.hover-active {
@@ -238,9 +218,16 @@ main { max-width: 800px; margin: 2rem auto; padding: 0 1rem; flex: 1; width: 100
     margin-bottom: 2rem;
     transition: background 0.5s, border-color 0.5s;
     border: 1px solid transparent;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
 }
 
 .hero h1 { margin-top: 0; color: var(--primary-color); transition: color 0.5s; }
+
+.hero p {
+    max-width: 90%;
+    margin: 0 auto 1rem;
+}
 
 .typewriter-cursor { display: inline-block; width: 3px; height: 1em; background-color: var(--primary-color); animation: blink 0.75s step-end infinite; margin-left: 5px; vertical-align: bottom; }
 @keyframes blink { from, to { opacity: 1; } 50% { opacity: 0; } }
@@ -474,7 +461,6 @@ body.red-snow #particles-bg {
     
     body, .btn-link { cursor: auto; }
     .custom-cursor { display: none; }
-    #cursor-glow { display: none; }
     #garland { top: 140px; }
     
     .snowman.left { left: 5%; width: 60px; height: 80px; }
