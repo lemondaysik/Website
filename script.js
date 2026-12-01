@@ -209,7 +209,7 @@ function typewriterEffect(elementId, text, isHtml = false) {
     
     element.innerHTML = '';
     let i = 0;
-    const speed = 30; 
+    const speed = 60; 
     
     function typeWriter() {
         if (i < text.length) {
