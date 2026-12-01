@@ -79,10 +79,21 @@ function showPage(pageId) {
     target.offsetHeight; 
     target.style.animation = null; 
 
+    const currentLang = document.getElementById('lang-ru').classList.contains('active-lang') ? 'ru' : 'en';
+
     if(pageId === 'home') {
         setTimeout(() => {
-            const currentLang = document.getElementById('lang-ru').classList.contains('active-lang') ? 'ru' : 'en';
             startTypewriter(currentLang);
+        }, 50);
+    } else if (pageId === 'important') {
+        setTimeout(() => {
+            typewriterEffect('t-important-title', translations[currentLang].importantTitle);
+            typewriterEffect('t-important-desc', translations[currentLang].importantDesc);
+        }, 50);
+    } else if (pageId === 'donate') {
+        setTimeout(() => {
+            typewriterEffect('t-donate-title', translations[currentLang].donateTitle);
+            typewriterEffect('t-donate-desc1', translations[currentLang].donateDesc1, true);
         }, 50);
     }
 }
@@ -135,8 +146,12 @@ function setLang(lang) {
 
     if (document.getElementById('page-home').style.display !== 'none') {
         startTypewriter(lang);
-    } else {
-        document.getElementById('t-home-title').innerText = translations[lang].homeTitle;
+    } else if (document.getElementById('page-important').style.display !== 'none') {
+        typewriterEffect('t-important-title', translations[lang].importantTitle);
+        typewriterEffect('t-important-desc', translations[lang].importantDesc);
+    } else if (document.getElementById('page-donate').style.display !== 'none') {
+        typewriterEffect('t-donate-title', translations[lang].donateTitle);
+        typewriterEffect('t-donate-desc1', translations[lang].donateDesc1, true);
     }
 
     document.getElementById('t-home-desc').innerText = translations[lang].homeDesc;
@@ -148,16 +163,12 @@ function setLang(lang) {
     document.getElementById('t-stat-uptime').innerText = translations[lang].statUptime;
     document.getElementById('t-stat-uptime-desc').innerText = translations[lang].statUptimeDesc;
 
-    document.getElementById('t-important-title').innerText = translations[lang].importantTitle;
-    document.getElementById('t-important-desc').innerText = translations[lang].importantDesc;
     document.getElementById('t-discord-desc').innerText = translations[lang].discordDesc;
     document.getElementById('t-telegram-desc').innerText = translations[lang].telegramDesc;
     
     document.getElementById('t-btn-discord-text').innerText = translations[lang].btnDiscord;
     document.getElementById('t-btn-telegram-text').innerText = translations[lang].btnTelegram;
 
-    document.getElementById('t-donate-title').innerText = translations[lang].donateTitle;
-    document.getElementById('t-donate-desc1').innerHTML = translations[lang].donateDesc1.replace('@miniviperr', '<a href="https://t.me/miniviperr" target="_blank">@miniviperr</a>');
     document.getElementById('t-donate-desc2').innerText = translations[lang].donateDesc2;
 
     document.getElementById('t-footer').innerText = translations[lang].footer;
@@ -189,6 +200,28 @@ function startTypewriter(lang = 'ru') {
         }
     }
     cursor.style.display = 'inline-block';
+    typeWriter();
+}
+
+function typewriterEffect(elementId, text, isHtml = false) {
+    const element = document.getElementById(elementId);
+    if (!element) return;
+    
+    element.innerHTML = '';
+    let i = 0;
+    const speed = 30; 
+    
+    function typeWriter() {
+        if (i < text.length) {
+            if (isHtml) {
+                element.innerHTML += text.charAt(i);
+            } else {
+                element.innerText += text.charAt(i);
+            }
+            i++;
+            setTimeout(typeWriter, speed);
+        }
+    }
     typeWriter();
 }
 
