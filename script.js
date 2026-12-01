@@ -7,10 +7,6 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById('link-telegram').href = telegramLink;
     document.getElementById('link-donate').href = donateTgLink;
 
-    const glowElement = document.createElement('div');
-    glowElement.id = 'cursor-glow';
-    document.body.appendChild(glowElement);
-
     const themeToggle = document.getElementById('theme-toggle');
     const currentTheme = localStorage.getItem('theme');
 
@@ -208,14 +204,28 @@ function typewriterEffect(elementId, text, isHtml = false) {
     if (!element) return;
     
     element.innerHTML = '';
+    
+    let textToType = text;
+    let finalHtml = text;
+
+    if (isHtml) {
+        const tempDiv = document.createElement('div');
+        tempDiv.innerHTML = text;
+        textToType = tempDiv.textContent || tempDiv.innerText || "";
+    }
+    
     let i = 0;
-    const speed = 50; 
+    const speed = 30; 
     
     function typeWriter() {
-        if (i < text.length) {
-            element.innerHTML += text.charAt(i).replace(' ', '&nbsp;');
+        if (i < textToType.length) {
+            element.innerHTML += textToType.charAt(i).replace(' ', '&nbsp;');
             i++;
             setTimeout(typeWriter, speed);
+        } else {
+            if (isHtml) {
+                element.innerHTML = finalHtml;
+            }
         }
     }
     typeWriter();
@@ -223,23 +233,19 @@ function typewriterEffect(elementId, text, isHtml = false) {
 
 function initCustomCursor() {
     const cursor = document.querySelector('.custom-cursor');
-    const glow = document.getElementById('cursor-glow');
     
     document.addEventListener('mousemove', (e) => {
         cursor.style.left = e.clientX + 'px';
         cursor.style.top = e.clientY + 'px';
-        glow.style.transform = `translate(${e.clientX}px, ${e.clientY}px) translate(-50%, -50%)`;
     });
 
     const links = document.querySelectorAll('a, button, .btn-link');
     links.forEach(link => {
         link.addEventListener('mouseenter', () => {
             cursor.classList.add('hover-active');
-            glow.style.background = 'radial-gradient(circle, rgba(255, 0, 0, 0.25) 0%, transparent 60%)';
         });
         link.addEventListener('mouseleave', () => {
             cursor.classList.remove('hover-active');
-            glow.style.background = 'radial-gradient(circle, rgba(255, 0, 0, 0.15) 0%, transparent 60%)';
         });
     });
 }
