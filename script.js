@@ -26,7 +26,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-    // МУЗЫКА (ПЛЕЙЛИСТ)
+    // МУЗЫКА
     const musicToggle = document.getElementById('music-toggle');
     const musicPlayer = document.querySelector('.music-player');
     const playPauseBtn = document.getElementById('play-pause');
@@ -34,13 +34,31 @@ document.addEventListener("DOMContentLoaded", () => {
     const prevTrackBtn = document.getElementById('prev-track');
     const volumeSlider = document.getElementById('volume-slider');
     const bgMusic = document.getElementById('bg-music');
+    const trackTitle = document.getElementById('track-title');
     const sources = bgMusic.querySelectorAll('source');
     
+    // НАЗВАНИЯ ТРЕКОВ (В ТОМ ЖЕ ПОРЯДКЕ, ЧТО И В HTML)
+    const trackNames = [
+        "Трек 1",
+        "Трек 2",
+        "Трек 3"
+    ];
+
     let currentTrackIndex = 0;
 
     function loadTrack(index) {
         bgMusic.src = sources[index].src;
         bgMusic.load();
+        
+        if (trackNames[index]) {
+            trackTitle.innerText = trackNames[index];
+        } else {
+            trackTitle.innerText = "Трек " + (index + 1);
+        }
+        
+        trackTitle.style.animation = 'none';
+        trackTitle.offsetHeight; 
+        trackTitle.style.animation = null;
     }
 
     loadTrack(currentTrackIndex);
