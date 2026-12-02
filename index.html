@@ -30,6 +30,21 @@
             <a href="#" onclick="showPage('donate'); return false;" id="nav-donate">Донатик</a>
             
             <div class="nav-controls">
+                <div class="music-player">
+                    <button id="music-toggle" title="Музыка">🎵</button>
+                    <div id="music-controls" class="music-controls">
+                        <div class="track-title-container">
+                            <span id="track-title">Загрузка...</span>
+                        </div>
+                        <div class="player-buttons">
+                            <button id="prev-track" title="Предыдущий трек">⏮️</button>
+                            <button id="play-pause" title="Играть/Пауза">▶️</button>
+                            <button id="next-track" title="Следующий трек">⏭️</button>
+                        </div>
+                        <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="0.5">
+                    </div>
+                </div>
+
                 <button id="newyear-toggle" title="Новогодний режим">🎄</button>
                 <button id="particle-toggle" title="Сменить эффект фона">❄️</button>
                 <button id="theme-toggle" title="Сменить тему">🌙</button>
@@ -107,14 +122,16 @@
             </section>
 
             <section class="projects">
-                <div class="card reveal">
+                <div class="card reveal snow-globe">
+                    <div class="snow-globe-inner"></div>
                     <h3>Discord</h3>
                     <p id="t-discord-desc">По ссылке ниже вы сможете перейти на Discord сервер создателей.</p>
                     <a id="link-discord" href="#" target="_blank" class="btn-link btn-discord">
                         <span id="t-btn-discord-text">Перейти в Discord</span>
                     </a>
                 </div>
-                <div class="card reveal">
+                <div class="card reveal snow-globe">
+                    <div class="snow-globe-inner"></div>
                     <h3>Telegram Bot</h3>
                     <p id="t-telegram-desc">По ссылке вы сможете найти нашего бота для Telegram.</p>
                     <a id="link-telegram" href="#" target="_blank" class="btn-link btn-telegram">
@@ -148,7 +165,6 @@
         <p>&copy; 2026 Mini Viperr. <span id="t-footer">Все права защищены.</span></p>
         
         <div id="winter-footer" style="display: none;">
-            
             <svg class="snowdrift-back" viewBox="0 0 1440 320" preserveAspectRatio="none">
                 <path fill="#cbd5e1" d="M0,224L60,213.3C120,203,240,181,360,181.3C480,181,600,203,720,224C840,245,960,267,1080,250.7C1200,235,1320,181,1380,165.3L1440,160L1440,320L1380,320C1320,320,1200,320,1080,320C960,320,840,320,720,320C600,320,480,320,360,320C240,320,120,320,60,320L0,320Z"></path>
             </svg>
@@ -176,18 +192,14 @@
                     <circle cx="60" cy="105" r="30" fill="url(#snowBody1)"/>
                     <circle cx="60" cy="65" r="22" fill="url(#snowBody1)"/>
                     <circle cx="60" cy="35" r="16" fill="url(#snowBody1)"/>
-                    
                     <path d="M42 80 Q60 95 78 80 L75 70 L45 70 Z" fill="#ef4444"/>
                     <path d="M75 70 L85 100 L78 102 L70 75 Z" fill="#b91c1c"/>
-                    
                     <circle cx="54" cy="32" r="2.5" fill="#1e293b"/>
                     <circle cx="66" cy="32" r="2.5" fill="#1e293b"/>
                     <path d="M60 36 L75 39 L60 42 Z" fill="#f59e0b"/>
-                    
                     <circle cx="60" cy="55" r="2.5" fill="#64748b"/>
                     <circle cx="60" cy="65" r="2.5" fill="#64748b"/>
                     <circle cx="60" cy="75" r="2.5" fill="#64748b"/>
-                    
                     <path d="M40 60 L20 40" stroke="#451a03" stroke-width="4" stroke-linecap="round"/>
                     <path d="M80 60 L100 45" stroke="#451a03" stroke-width="4" stroke-linecap="round"/>
                 </svg>
@@ -203,15 +215,12 @@
                     </defs>
                     <ellipse cx="60" cy="140" rx="45" ry="12" fill="rgba(0,0,0,0.2)"/>
                     <rect x="52" y="110" width="16" height="25" fill="#451a03" rx="4"/>
-                    
                     <path d="M60 10 L25 60 L95 60 Z" fill="url(#treeGreen)"/>
                     <path d="M60 40 L15 95 L105 95 Z" fill="url(#treeGreen)"/>
                     <path d="M60 70 L5 130 L115 130 Z" fill="url(#treeGreen)"/>
-                    
                     <path d="M60 10 L25 60 L45 60 Q60 45 75 60 L95 60 Z" fill="#ffffff" opacity="0.9"/>
                     <path d="M60 40 L15 95 L40 95 Q60 75 80 95 L105 95 Z" fill="#ffffff" opacity="0.9"/>
                     <path d="M60 70 L5 130 L35 130 Q60 100 85 130 L115 130 Z" fill="#ffffff" opacity="0.9"/>
-                    
                     <circle cx="60" cy="10" r="6" fill="#fef08a" stroke="#ca8a04" stroke-width="1"/>
                     <circle cx="45" cy="55" r="3.5" fill="#ef4444"/>
                     <circle cx="75" cy="55" r="3.5" fill="#3b82f6"/>
@@ -227,18 +236,14 @@
                     <circle cx="60" cy="105" r="30" fill="url(#snowBody1)"/>
                     <circle cx="60" cy="65" r="22" fill="url(#snowBody1)"/>
                     <circle cx="60" cy="35" r="16" fill="url(#snowBody1)"/>
-                    
                     <path d="M42 80 Q60 95 78 80 L75 70 L45 70 Z" fill="#22c55e"/>
                     <path d="M75 70 L85 100 L78 102 L70 75 Z" fill="#16a34a"/>
-                    
                     <circle cx="54" cy="32" r="2.5" fill="#1e293b"/>
                     <circle cx="66" cy="32" r="2.5" fill="#1e293b"/>
                     <path d="M60 36 L75 39 L60 42 Z" fill="#f59e0b"/>
-                    
                     <circle cx="60" cy="55" r="2.5" fill="#64748b"/>
                     <circle cx="60" cy="65" r="2.5" fill="#64748b"/>
                     <circle cx="60" cy="75" r="2.5" fill="#64748b"/>
-                    
                     <path d="M40 60 L20 45" stroke="#451a03" stroke-width="4" stroke-linecap="round"/>
                     <path d="M80 60 L100 40" stroke="#451a03" stroke-width="4" stroke-linecap="round"/>
                 </svg>
@@ -247,6 +252,13 @@
     </footer>
 
     <button id="scrollToTop" title="Наверх">↑</button>
+
+    <audio id="bg-music">
+        <source src="songs/Bobby Helms - Jingle Bell Rock.mp3" type="audio/mpeg">
+        <source src="songs/Dean Martin - Let It Snow, Let It Snow, Let It Snow (Remastered).mp3" type="audio/mpeg">
+        <source src="songs/Wham! - Last Christmas (из фильма «Рождество на двоих»).mp3" type="audio/mpeg">
+        Ваш браузер не поддерживает аудио.
+    </audio>
 
     <script src="script.js"></script>
 </body>
