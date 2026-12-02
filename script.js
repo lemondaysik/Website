@@ -64,6 +64,14 @@ document.addEventListener("DOMContentLoaded", () => {
     init3DTilt();
     initKonamiCode();
     startNewYearTimer();
+
+    // АВТОМАТИЧЕСКОЕ ВКЛЮЧЕНИЕ НОВОГОДНЕЙ ТЕМЫ
+    setTimeout(() => {
+        const newYearToggle = document.getElementById('newyear-toggle');
+        if (!document.body.classList.contains('new-year-mode')) {
+            newYearToggle.click();
+        }
+    }, 100); // Задержка в 100мс, чтобы все элементы успели загрузиться
 });
 
 function showPage(pageId) {
