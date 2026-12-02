@@ -4,8 +4,8 @@
 
 The version indicated below is currently being supported.
 
-|     Version         |      Supported        |
-| Текущая на 06.11.26 |       8c81dca         |
+|        Version        |      Supported        |
+| Last updates 03.12.26 |       0319d03         |
 | 5.1.x   | :white_check_mark: |
 | 5.0.x   | :x:                |
 | 4.0.x   | :white_check_mark: |
@@ -22,8 +22,8 @@ If you encounter any issues, bugs, or similar problems with the site, you can re
 
 Ниже указана версия, которая поддерживается в настоящее время.
 
-| Версия  | Поддерживается     |
-| 8c81dca | 8c81dca            |
+|             Версия            |   Поддерживается   |
+| Последнее обновление 03.12.26 |      0319d03       |
 | 5.1.x   | :white_check_mark: |
 | 5.0.x   | :x:                |
 | 4.0.x   | :white_check_mark: |
