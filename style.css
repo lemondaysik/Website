@@ -139,17 +139,14 @@ body.new-year-mode .custom-cursor.hover-active::before {
     content: "Сменить язык";
 }
 
-/* ========================================== */
-/* ОБНОВЛЕННЫЙ МУЗЫКАЛЬНЫЙ ПЛЕЕР */
-/* ========================================== */
-
+/* МУЗЫКАЛЬНЫЙ ПЛЕЕР */
 .music-player {
     position: relative;
 }
 
 .music-controls {
     position: absolute;
-    top: 55px; /* Чуть ниже, так как плеер больше */
+    top: 55px;
     left: 50%;
     transform: translateX(-50%) translateY(10px);
     background: var(--card-bg);
@@ -162,7 +159,7 @@ body.new-year-mode .custom-cursor.hover-active::before {
     flex-direction: column;
     gap: 15px;
     align-items: center;
-    width: 280px; /* Сделали шире */
+    width: 280px;
     opacity: 0;
     visibility: hidden;
     transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
@@ -193,13 +190,11 @@ body.new-year-mode .custom-cursor.hover-active::before {
     white-space: nowrap;
 }
 
-/* Бегущая строка, если название длинное */
 @keyframes marquee {
     0% { transform: translateX(0); }
     100% { transform: translateX(-50%); }
 }
 
-/* Красивые кнопки в стеклянных рамках */
 .player-buttons {
     display: flex;
     gap: 15px;
@@ -249,8 +244,7 @@ body.new-year-mode #next-track:hover {
     accent-color: var(--primary-color);
 }
 
-/* ========================================== */
-
+/* ОСТАЛЬНОЕ БЕЗ ИЗМЕНЕНИЙ */
 .card.snow-globe {
     position: relative;
     overflow: hidden;
@@ -717,6 +711,48 @@ body.new-year-mode .btn-link:hover {
     background: linear-gradient(135deg, rgba(0, 240, 255, 0.8), rgba(0, 150, 255, 0.8));
 }
 
+/* ========================================== */
+/* СТИЛЬНЫЙ СКРОЛЛБАР */
+/* ========================================== */
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+    transition: background 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.4);
+}
+
+body.new-year-mode ::-webkit-scrollbar-thumb {
+    background: rgba(244, 63, 94, 0.5);
+    box-shadow: inset 0 0 5px rgba(244, 63, 94, 0.8);
+}
+
+body.new-year-mode ::-webkit-scrollbar-thumb:hover {
+    background: rgba(244, 63, 94, 0.8);
+    box-shadow: inset 0 0 10px rgba(244, 63, 94, 1);
+}
+
+body.dark-mode ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+body.dark-mode ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
 @media (max-width: 600px) {
     header { flex-direction: column; gap: 10px; padding: 10px; }
     nav { flex-direction: column; gap: 10px; }
@@ -739,7 +775,7 @@ body.new-year-mode .btn-link:hover {
     .newyear-timer { gap: 8px; }
     .time-box { padding: 8px 10px; min-width: 55px; }
     .time-box span { font-size: 1.3rem; }
-    
+
     .music-controls {
         width: 220px;
         padding: 15px;
