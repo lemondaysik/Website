@@ -26,6 +26,73 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
+    // МУЗЫКА (ПЛЕЙЛИСТ)
+    const musicToggle = document.getElementById('music-toggle');
+    const musicPlayer = document.querySelector('.music-player');
+    const playPauseBtn = document.getElementById('play-pause');
+    const nextTrackBtn = document.getElementById('next-track');
+    const prevTrackBtn = document.getElementById('prev-track');
+    const volumeSlider = document.getElementById('volume-slider');
+    const bgMusic = document.getElementById('bg-music');
+    const sources = bgMusic.querySelectorAll('source');
+    
+    let currentTrackIndex = 0;
+
+    function loadTrack(index) {
+        bgMusic.src = sources[index].src;
+        bgMusic.load();
+    }
+
+    loadTrack(currentTrackIndex);
+
+    musicToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        musicPlayer.classList.toggle('active');
+    });
+
+    document.addEventListener('click', (e) => {
+        if (!musicPlayer.contains(e.target)) {
+            musicPlayer.classList.remove('active');
+        }
+    });
+
+    playPauseBtn.addEventListener('click', () => {
+        if (bgMusic.paused) {
+            bgMusic.play();
+            playPauseBtn.innerText = '⏸️';
+        } else {
+            bgMusic.pause();
+            playPauseBtn.innerText = '▶️';
+        }
+    });
+
+    nextTrackBtn.addEventListener('click', () => {
+        currentTrackIndex = (currentTrackIndex + 1) % sources.length;
+        loadTrack(currentTrackIndex);
+        bgMusic.play();
+        playPauseBtn.innerText = '⏸️';
+    });
+
+    prevTrackBtn.addEventListener('click', () => {
+        currentTrackIndex = (currentTrackIndex - 1 + sources.length) % sources.length;
+        loadTrack(currentTrackIndex);
+        bgMusic.play();
+        playPauseBtn.innerText = '⏸️';
+    });
+
+    bgMusic.addEventListener('ended', () => {
+        currentTrackIndex = (currentTrackIndex + 1) % sources.length;
+        loadTrack(currentTrackIndex);
+        bgMusic.play();
+    });
+
+    volumeSlider.addEventListener('input', (e) => {
+        bgMusic.volume = e.target.value;
+    });
+
+    bgMusic.volume = 0.5;
+
+    // ОСТАЛЬНОЕ
     const scrollToTopBtn = document.getElementById("scrollToTop");
     window.onscroll = function() {
         if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
@@ -65,13 +132,12 @@ document.addEventListener("DOMContentLoaded", () => {
     initKonamiCode();
     startNewYearTimer();
 
-    // АВТОМАТИЧЕСКОЕ ВКЛЮЧЕНИЕ НОВОГОДНЕЙ ТЕМЫ
     setTimeout(() => {
         const newYearToggle = document.getElementById('newyear-toggle');
         if (!document.body.classList.contains('new-year-mode')) {
             newYearToggle.click();
         }
-    }, 100); // Задержка в 100мс, чтобы все элементы успели загрузиться
+    }, 100);
 });
 
 function showPage(pageId) {
