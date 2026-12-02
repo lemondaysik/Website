@@ -52,32 +52,6 @@ body {
     cursor: none;
 }
 
-/* НОВОГОДНИЙ КУРСОР (СНЕЖИНКА) */
-body.new-year-mode .custom-cursor {
-    width: 30px;
-    height: 30px;
-    border: none;
-    background: transparent;
-    box-shadow: none;
-}
-
-body.new-year-mode .custom-cursor::before {
-    content: '❆';
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    font-size: 2rem;
-    color: #fff;
-    text-shadow: 0 0 10px var(--primary-color);
-    transition: transform 0.2s;
-}
-
-body.new-year-mode .custom-cursor.hover-active::before {
-    transform: translate(-50%, -50%) scale(1.5) rotate(45deg);
-    color: var(--primary-color);
-}
-
 #particles-bg {
     position: fixed;
     top: 0;
@@ -106,66 +80,31 @@ body.new-year-mode .custom-cursor.hover-active::before {
     background-color: rgba(255, 77, 77, 0.2);
 }
 
-/* МУЗЫКАЛЬНЫЙ ПЛЕЕР */
-.music-player {
-    position: relative;
-}
-
-.music-controls {
-    position: absolute;
-    top: 45px;
-    left: 50%;
-    transform: translateX(-50%) translateY(10px);
-    background: var(--card-bg);
-    backdrop-filter: blur(20px);
-    border: 1px solid var(--glass-border);
-    border-radius: 12px;
-    padding: 15px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    align-items: center;
-    opacity: 0;
-    visibility: hidden;
-    transition: all 0.3s;
-    z-index: 1000;
-    box-shadow: 0 10px 30px var(--glass-shadow);
-}
-
-.music-player.active .music-controls {
-    opacity: 1;
-    visibility: visible;
-    transform: translateX(-50%) translateY(0);
-}
-
-.player-buttons {
-    display: flex;
-    gap: 10px;
-    align-items: center;
-}
-
-#play-pause, #prev-track, #next-track {
-    background: none;
+body.new-year-mode .custom-cursor {
+    width: 30px;
+    height: 30px;
     border: none;
-    color: var(--text-color);
-    font-size: 1.2rem;
-    cursor: pointer;
-    padding: 0;
-    transition: transform 0.2s, color 0.2s;
+    background: transparent;
+    box-shadow: none;
 }
 
-#play-pause:hover, #prev-track:hover, #next-track:hover {
+body.new-year-mode .custom-cursor::before {
+    content: '❆';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 2rem;
+    color: #fff;
+    text-shadow: 0 0 10px var(--primary-color);
+    transition: transform 0.2s;
+}
+
+body.new-year-mode .custom-cursor.hover-active::before {
+    transform: translate(-50%, -50%) scale(1.5) rotate(45deg);
     color: var(--primary-color);
-    transform: scale(1.2);
 }
 
-#volume-slider {
-    width: 100px;
-    cursor: pointer;
-    accent-color: var(--primary-color);
-}
-
-/* ОСТАЛЬНОЕ БЕЗ ИЗМЕНЕНИЙ */
 .nav-controls button, #lang-ru, #lang-en {
     position: relative;
 }
@@ -198,6 +137,92 @@ body.new-year-mode .custom-cursor.hover-active::before {
 
 .lang-btn::after {
     content: "Сменить язык";
+}
+
+.music-player {
+    position: relative;
+}
+
+.music-controls {
+    position: absolute;
+    top: 45px;
+    left: 50%;
+    transform: translateX(-50%) translateY(10px);
+    background: var(--card-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s;
+    z-index: 1000;
+    box-shadow: 0 10px 30px var(--glass-shadow);
+}
+
+.music-player.active .music-controls {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+
+.track-title-container {
+    width: 150px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-align: center;
+    margin-bottom: 5px;
+    border-bottom: 1px solid var(--nav-border);
+    padding-bottom: 8px;
+}
+
+#track-title {
+    display: inline-block;
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: var(--primary-color);
+    animation: marquee 8s linear infinite;
+    padding-left: 100%;
+}
+
+@keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-100%); }
+}
+
+.track-title-container:hover #track-title {
+    animation-play-state: paused;
+}
+
+.player-buttons {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+#play-pause, #prev-track, #next-track {
+    background: none;
+    border: none;
+    color: var(--text-color);
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 0;
+    transition: transform 0.2s, color 0.2s;
+}
+
+#play-pause:hover, #prev-track:hover, #next-track:hover {
+    color: var(--primary-color);
+    transform: scale(1.2);
+}
+
+#volume-slider {
+    width: 100px;
+    cursor: pointer;
+    accent-color: var(--primary-color);
 }
 
 .card.snow-globe {
