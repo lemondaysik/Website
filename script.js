@@ -39,9 +39,9 @@ document.addEventListener("DOMContentLoaded", () => {
     
     // НАЗВАНИЯ ТРЕКОВ (В ТОМ ЖЕ ПОРЯДКЕ, ЧТО И В HTML)
     const trackNames = [
-        "Трек 1",
-        "Трек 2",
-        "Трек 3"
+        "Bobby Helms - Jingle Bell Rock",
+        "Dean Martin - Let It Snow",
+        "Wham! - Last Christmas"
     ];
 
     let currentTrackIndex = 0;
