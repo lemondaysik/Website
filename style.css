@@ -139,29 +139,35 @@ body.new-year-mode .custom-cursor.hover-active::before {
     content: "Сменить язык";
 }
 
+/* ========================================== */
+/* ОБНОВЛЕННЫЙ МУЗЫКАЛЬНЫЙ ПЛЕЕР */
+/* ========================================== */
+
 .music-player {
     position: relative;
 }
 
 .music-controls {
     position: absolute;
-    top: 45px;
+    top: 55px; /* Чуть ниже, так как плеер больше */
     left: 50%;
     transform: translateX(-50%) translateY(10px);
     background: var(--card-bg);
     backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
     border: 1px solid var(--glass-border);
-    border-radius: 12px;
-    padding: 15px;
+    border-radius: 16px;
+    padding: 20px;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 15px;
     align-items: center;
+    width: 280px; /* Сделали шире */
     opacity: 0;
     visibility: hidden;
-    transition: all 0.3s;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     z-index: 1000;
-    box-shadow: 0 10px 30px var(--glass-shadow);
+    box-shadow: 0 10px 40px var(--glass-shadow);
 }
 
 .music-player.active .music-controls {
@@ -171,59 +177,79 @@ body.new-year-mode .custom-cursor.hover-active::before {
 }
 
 .track-title-container {
-    width: 150px;
+    width: 100%;
     overflow: hidden;
-    white-space: nowrap;
     text-align: center;
-    margin-bottom: 5px;
     border-bottom: 1px solid var(--nav-border);
-    padding-bottom: 8px;
+    padding-bottom: 10px;
+    position: relative;
 }
 
 #track-title {
     display: inline-block;
-    font-size: 0.85rem;
+    font-size: 1rem;
     font-weight: bold;
     color: var(--primary-color);
-    animation: marquee 8s linear infinite;
-    padding-left: 100%;
+    white-space: nowrap;
 }
 
+/* Бегущая строка, если название длинное */
 @keyframes marquee {
     0% { transform: translateX(0); }
-    100% { transform: translateX(-100%); }
+    100% { transform: translateX(-50%); }
 }
 
-.track-title-container:hover #track-title {
-    animation-play-state: paused;
-}
-
+/* Красивые кнопки в стеклянных рамках */
 .player-buttons {
     display: flex;
-    gap: 10px;
+    gap: 15px;
     align-items: center;
+    justify-content: center;
 }
 
 #play-pause, #prev-track, #next-track {
-    background: none;
-    border: none;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--glass-border);
+    border-radius: 8px;
     color: var(--text-color);
     font-size: 1.2rem;
     cursor: pointer;
-    padding: 0;
-    transition: transform 0.2s, color 0.2s;
+    padding: 8px 12px;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(5px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 #play-pause:hover, #prev-track:hover, #next-track:hover {
+    background: rgba(255, 255, 255, 0.15);
     color: var(--primary-color);
-    transform: scale(1.2);
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
+}
+
+body.new-year-mode #play-pause,
+body.new-year-mode #prev-track,
+body.new-year-mode #next-track {
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+body.new-year-mode #play-pause:hover,
+body.new-year-mode #prev-track:hover,
+body.new-year-mode #next-track:hover {
+    border-color: #00f0ff;
+    box-shadow: 0 0 15px rgba(0, 240, 255, 0.3);
+    color: #00f0ff;
 }
 
 #volume-slider {
-    width: 100px;
+    width: 100%;
     cursor: pointer;
     accent-color: var(--primary-color);
 }
+
+/* ========================================== */
 
 .card.snow-globe {
     position: relative;
@@ -642,6 +668,55 @@ body.red-snow #particles-bg {
     filter: hue-rotate(180deg) saturate(3);
 }
 
+/* ========================================== */
+/* СНЕГ НА РАМКАХ КАРТОЧЕК (Новогодний режим) */
+/* ========================================== */
+
+body.new-year-mode .hero::before,
+body.new-year-mode .card::before,
+body.new-year-mode .stat-card::before {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: -1px;
+    width: calc(100% + 2px);
+    height: 16px;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,5 L98,15 L95,5 L92,12 L88,5 L85,18 L82,5 L78,10 L75,5 L72,15 L68,5 L65,20 L62,5 L58,11 L55,5 L52,16 L48,5 L45,9 L42,5 L38,14 L35,5 L32,11 L28,5 L25,18 L22,5 L18,10 L15,5 L12,16 L8,5 L5,13 L2,5 L0,15 Z" fill="rgba(255,255,255,0.95)"/></svg>');
+    background-size: 100% 100%;
+    pointer-events: none;
+    z-index: 10;
+    border-radius: 20px 20px 0 0;
+    filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.15));
+}
+
+body.new-year-mode .hero,
+body.new-year-mode .card,
+body.new-year-mode .stat-card {
+    position: relative;
+}
+
+/* ========================================== */
+/* ГОЛУБОЕ СВЕЧЕНИЕ ПРИ НАВЕДЕНИИ (Новый год) */
+/* ========================================== */
+
+body.new-year-mode .card:hover,
+body.new-year-mode .stat-card:hover,
+body.new-year-mode .hero:hover,
+body.new-year-mode .btn-link:hover {
+    box-shadow: 0 8px 32px rgba(0, 240, 255, 0.25), inset 0 0 0 1px rgba(0, 240, 255, 0.5);
+    border-color: rgba(0, 240, 255, 0.6);
+}
+
+body.new-year-mode .card:hover h3,
+body.new-year-mode .stat-card:hover h2 {
+    text-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+    transition: text-shadow 0.3s;
+}
+
+body.new-year-mode .btn-link:hover {
+    background: linear-gradient(135deg, rgba(0, 240, 255, 0.8), rgba(0, 150, 255, 0.8));
+}
+
 @media (max-width: 600px) {
     header { flex-direction: column; gap: 10px; padding: 10px; }
     nav { flex-direction: column; gap: 10px; }
@@ -664,4 +739,9 @@ body.red-snow #particles-bg {
     .newyear-timer { gap: 8px; }
     .time-box { padding: 8px 10px; min-width: 55px; }
     .time-box span { font-size: 1.3rem; }
+    
+    .music-controls {
+        width: 220px;
+        padding: 15px;
+    }
 }
