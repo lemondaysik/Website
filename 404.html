@@ -15,6 +15,8 @@
             align-items: center;
             justify-content: center;
             min-height: 60vh;
+            position: relative;
+            z-index: 10;
         }
         .error-code {
             font-size: 8rem;
@@ -22,6 +24,7 @@
             color: var(--primary-color);
             margin: 0;
             line-height: 1;
+            text-shadow: 0 0 20px var(--primary-color);
         }
         .error-title {
             font-size: 1.8rem;
@@ -38,10 +41,11 @@
             background: var(--card-bg);
             padding: 20px;
             border-radius: 12px;
-            border: 1px solid var(--nav-border);
+            border: 1px solid var(--glass-border);
             margin-bottom: 30px;
             max-width: 600px;
             backdrop-filter: blur(10px);
+            box-shadow: 0 4px 30px var(--glass-shadow);
         }
         .error-contacts a {
             color: var(--primary-color);
@@ -64,9 +68,33 @@
             <div class="logo-text">Mini Viperr</div>
         </div>
         <nav>
-            <a href="index.html">Вернуться на главную</a>
+            <a href="index.html" class="lang-btn" style="margin-left: 0; border-left: none;">Вернуться на главную</a>
+            
+            <div class="nav-controls">
+                <button id="newyear-toggle" title="Новогодний режим">🎄</button>
+                <button id="particle-toggle" title="Сменить эффект фона">❄️</button>
+                <button id="theme-toggle" title="Сменить тему">🌙</button>
+            </div>
         </nav>
     </header>
+
+    <div id="garland" style="display: none;">
+        <div class="wire"></div>
+        <div class="lights">
+            <div class="light red"></div>
+            <div class="light blue"></div>
+            <div class="light green"></div>
+            <div class="light yellow"></div>
+            <div class="light red"></div>
+            <div class="light blue"></div>
+            <div class="light green"></div>
+            <div class="light yellow"></div>
+            <div class="light red"></div>
+            <div class="light blue"></div>
+            <div class="light green"></div>
+            <div class="light yellow"></div>
+        </div>
+    </div>
 
     <main class="error-page">
         <h1 class="error-code">404</h1>
@@ -84,20 +112,420 @@
 
     <footer>
         <p>&copy; 2026 Mini Viperr. <span>Все права защищены.</span></p>
+        
+        <div id="winter-footer" style="display: none;">
+            <svg class="snowdrift-back" viewBox="0 0 1440 320" preserveAspectRatio="none">
+                <path fill="#cbd5e1" d="M0,224L60,213.3C120,203,240,181,360,181.3C480,181,600,203,720,224C840,245,960,267,1080,250.7C1200,235,1320,181,1380,165.3L1440,160L1440,320L1380,320C1320,320,1200,320,1080,320C960,320,840,320,720,320C600,320,480,320,360,320C240,320,120,320,60,320L0,320Z"></path>
+            </svg>
+
+            <svg class="snowdrift-front" viewBox="0 0 1440 320" preserveAspectRatio="none">
+                <defs>
+                    <linearGradient id="snowGradBg" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#ffffff" />
+                        <stop offset="100%" stop-color="#e2e8f0" />
+                    </linearGradient>
+                </defs>
+                <path fill="url(#snowGradBg)" d="M0,256L48,261.3C96,267,192,277,288,256C384,235,480,181,576,170.7C672,160,768,192,864,213.3C960,235,1056,245,1152,234.7C1248,224,1344,192,1392,176L1440,160L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
+            </svg>
+            
+            <div class="svg-decor snowman left">
+                <svg viewBox="0 0 120 140" width="100%" height="100%">
+                    <defs>
+                        <radialGradient id="snowBody1" cx="35%" cy="35%" r="65%">
+                            <stop offset="0%" stop-color="#ffffff"/>
+                            <stop offset="80%" stop-color="#f1f5f9"/>
+                            <stop offset="100%" stop-color="#94a3b8"/>
+                        </radialGradient>
+                    </defs>
+                    <ellipse cx="60" cy="130" rx="35" ry="10" fill="rgba(0,0,0,0.2)"/>
+                    <circle cx="60" cy="105" r="30" fill="url(#snowBody1)"/>
+                    <circle cx="60" cy="65" r="22" fill="url(#snowBody1)"/>
+                    <circle cx="60" cy="35" r="16" fill="url(#snowBody1)"/>
+                    <path d="M42 80 Q60 95 78 80 L75 70 L45 70 Z" fill="#ef4444"/>
+                    <path d="M75 70 L85 100 L78 102 L70 75 Z" fill="#b91c1c"/>
+                    <circle cx="54" cy="32" r="2.5" fill="#1e293b"/>
+                    <circle cx="66" cy="32" r="2.5" fill="#1e293b"/>
+                    <path d="M60 36 L75 39 L60 42 Z" fill="#f59e0b"/>
+                    <circle cx="60" cy="55" r="2.5" fill="#64748b"/>
+                    <circle cx="60" cy="65" r="2.5" fill="#64748b"/>
+                    <circle cx="60" cy="75" r="2.5" fill="#64748b"/>
+                    <path d="M40 60 L20 40" stroke="#451a03" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M80 60 L100 45" stroke="#451a03" stroke-width="4" stroke-linecap="round"/>
+                </svg>
+            </div>
+            
+            <div class="svg-decor tree">
+                <svg viewBox="0 0 120 150" width="100%" height="100%">
+                    <defs>
+                        <linearGradient id="treeGreen" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#15803d"/>
+                            <stop offset="100%" stop-color="#064e3b"/>
+                        </linearGradient>
+                    </defs>
+                    <ellipse cx="60" cy="140" rx="45" ry="12" fill="rgba(0,0,0,0.2)"/>
+                    <rect x="52" y="110" width="16" height="25" fill="#451a03" rx="4"/>
+                    <path d="M60 10 L25 60 L95 60 Z" fill="url(#treeGreen)"/>
+                    <path d="M60 40 L15 95 L105 95 Z" fill="url(#treeGreen)"/>
+                    <path d="M60 70 L5 130 L115 130 Z" fill="url(#treeGreen)"/>
+                    <path d="M60 10 L25 60 L45 60 Q60 45 75 60 L95 60 Z" fill="#ffffff" opacity="0.9"/>
+                    <path d="M60 40 L15 95 L40 95 Q60 75 80 95 L105 95 Z" fill="#ffffff" opacity="0.9"/>
+                    <path d="M60 70 L5 130 L35 130 Q60 100 85 130 L115 130 Z" fill="#ffffff" opacity="0.9"/>
+                    <circle cx="60" cy="10" r="6" fill="#fef08a" stroke="#ca8a04" stroke-width="1"/>
+                    <circle cx="45" cy="55" r="3.5" fill="#ef4444"/>
+                    <circle cx="75" cy="55" r="3.5" fill="#3b82f6"/>
+                    <circle cx="35" cy="85" r="4" fill="#fef08a"/>
+                    <circle cx="85" cy="85" r="4" fill="#ef4444"/>
+                    <circle cx="60" cy="115" r="4.5" fill="#3b82f6"/>
+                </svg>
+            </div>
+
+            <div class="svg-decor snowman right">
+                <svg viewBox="0 0 120 140" width="100%" height="100%">
+                    <ellipse cx="60" cy="130" rx="35" ry="10" fill="rgba(0,0,0,0.2)"/>
+                    <circle cx="60" cy="105" r="30" fill="url(#snowBody1)"/>
+                    <circle cx="60" cy="65" r="22" fill="url(#snowBody1)"/>
+                    <circle cx="60" cy="35" r="16" fill="url(#snowBody1)"/>
+                    <path d="M42 80 Q60 95 78 80 L75 70 L45 70 Z" fill="#22c55e"/>
+                    <path d="M75 70 L85 100 L78 102 L70 75 Z" fill="#16a34a"/>
+                    <circle cx="54" cy="32" r="2.5" fill="#1e293b"/>
+                    <circle cx="66" cy="32" r="2.5" fill="#1e293b"/>
+                    <path d="M60 36 L75 39 L60 42 Z" fill="#f59e0b"/>
+                    <circle cx="60" cy="55" r="2.5" fill="#64748b"/>
+                    <circle cx="60" cy="65" r="2.5" fill="#64748b"/>
+                    <circle cx="60" cy="75" r="2.5" fill="#64748b"/>
+                    <path d="M40 60 L20 45" stroke="#451a03" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M80 60 L100 40" stroke="#451a03" stroke-width="4" stroke-linecap="round"/>
+                </svg>
+            </div>
+        </div>
     </footer>
 
     <script>
-        const cursor = document.querySelector('.custom-cursor');
-        document.addEventListener('mousemove', (e) => {
-            cursor.style.left = e.clientX + 'px';
-            cursor.style.top = e.clientY + 'px';
+        document.addEventListener("DOMContentLoaded", () => {
+            const themeToggle = document.getElementById('theme-toggle');
+            const currentTheme = localStorage.getItem('theme');
+
+            if (currentTheme === 'dark') {
+                document.body.classList.add('dark-mode');
+                themeToggle.innerText = '☀️';
+            }
+
+            themeToggle.addEventListener('click', () => {
+                document.body.classList.toggle('dark-mode');
+                if (document.body.classList.contains('dark-mode')) {
+                    themeToggle.innerText = '☀️';
+                    localStorage.setItem('theme', 'dark');
+                } else {
+                    themeToggle.innerText = '🌙';
+                    localStorage.setItem('theme', 'light');
+                }
+            });
+
+            initCustomCursor();
+            initParticles();
+            initNewYearToggle();
+            initKonamiCode();
         });
-        
-        const links = document.querySelectorAll('a, button');
-        links.forEach(link => {
-            link.addEventListener('mouseenter', () => cursor.classList.add('hover-active'));
-            link.addEventListener('mouseleave', () => cursor.classList.remove('hover-active'));
-        });
+
+        function initCustomCursor() {
+            const cursor = document.querySelector('.custom-cursor');
+            if (!cursor) return;
+            
+            document.addEventListener('mousemove', (e) => {
+                cursor.style.left = e.clientX + 'px';
+                cursor.style.top = e.clientY + 'px';
+            });
+
+            const links = document.querySelectorAll('a, button, .btn-link');
+            links.forEach(link => {
+                link.addEventListener('mouseenter', () => {
+                    cursor.classList.add('hover-active');
+                });
+                link.addEventListener('mouseleave', () => {
+                    cursor.classList.remove('hover-active');
+                });
+            });
+        }
+
+        let animationFrameId = null;
+        let particleType = 'snow';
+        let particlesArray = [];
+        let mouse = { x: null, y: null, radius: 150 };
+
+        function initParticles() {
+            const canvas = document.getElementById('particles-bg');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const particleToggle = document.getElementById('particle-toggle');
+
+            const menu = document.createElement('div');
+            menu.className = 'particle-menu';
+            menu.innerHTML = `
+                <button data-type="snow" class="active">❄️ Снежинки</button>
+                <button data-type="rain">🌧️ Дождь</button>
+                <button data-type="matrix">🟩 Матрица</button>
+                <button data-type="dots">🔴 Точки</button>
+                <button data-type="off">🚫 Выключить</button>
+            `;
+            particleToggle.parentElement.style.position = 'relative';
+            particleToggle.parentElement.appendChild(menu);
+
+            const menuButtons = menu.querySelectorAll('button');
+
+            window.addEventListener('mousemove', (e) => {
+                mouse.x = e.x;
+                mouse.y = e.y;
+            });
+
+            window.addEventListener('mouseout', () => {
+                mouse.x = null;
+                mouse.y = null;
+            });
+
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            window.addEventListener('resize', () => {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+                initParticleArray();
+            });
+
+            class Particle {
+                constructor() {
+                    this.reset();
+                    this.y = Math.random() * canvas.height; 
+                }
+                
+                reset() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = 0 - Math.random() * 100; 
+                    this.size = Math.random() * 1.5 + 1.2;
+                    this.density = (Math.random() * 30) + 10; 
+                    this.speedY = Math.random() * 1.5 + 1;
+                    this.speedX = Math.random() * 1 - 0.5;
+                    this.rotation = Math.random() * 360;
+                    this.rotationSpeed = Math.random() * 0.5 - 0.25;
+                    this.opacity = Math.random() * 0.6 + 0.4;
+                    this.char = String.fromCharCode(Math.floor(Math.random() * 96) + 33);
+                }
+
+                update() {
+                    if (mouse.x != null && mouse.y != null) {
+                        let dx = mouse.x - this.x;
+                        let dy = mouse.y - this.y;
+                        let distance = Math.sqrt(dx * dx + dy * dy);
+                        let maxDistance = mouse.radius;
+                        
+                        if (distance < maxDistance) {
+                            let forceDirectionX = dx / distance;
+                            let forceDirectionY = dy / distance;
+                            let force = (maxDistance - distance) / maxDistance;
+                            
+                            this.x -= forceDirectionX * force * this.density;
+                            this.y -= forceDirectionY * force * this.density;
+                        }
+                    }
+
+                    this.x += this.speedX;
+                    this.y += this.speedY;
+                    this.rotation += this.rotationSpeed;
+
+                    if (this.y > canvas.height + 20) {
+                        this.reset();
+                    }
+                    
+                    if (this.x > canvas.width + 20) this.x = -20;
+                    if (this.x < -20) this.x = canvas.width + 20;
+                }
+
+                draw() {
+                    if (particleType === 'snow') {
+                        ctx.save();
+                        ctx.translate(this.x, this.y);
+                        ctx.rotate(this.rotation * Math.PI / 180);
+                        ctx.strokeStyle = `rgba(255, 255, 255, ${this.opacity})`;
+                        ctx.lineWidth = 1.2;
+                        ctx.lineCap = 'round';
+                        for (let i = 0; i < 6; i++) {
+                            ctx.rotate(Math.PI / 3);
+                            ctx.beginPath();
+                            ctx.moveTo(0, 0);
+                            ctx.lineTo(0, -this.size * 3.5);
+                            ctx.stroke();
+                            ctx.beginPath();
+                            ctx.moveTo(0, -this.size * 2);
+                            ctx.lineTo(-this.size * 0.8, -this.size * 2.8);
+                            ctx.stroke();
+                            ctx.beginPath();
+                            ctx.moveTo(0, -this.size * 2);
+                            ctx.lineTo(this.size * 0.8, -this.size * 2.8);
+                            ctx.stroke();
+                        }
+                        ctx.restore();
+                    } else if (particleType === 'rain') {
+                        ctx.strokeStyle = `rgba(174, 194, 224, ${this.opacity})`;
+                        ctx.lineWidth = 1.5;
+                        ctx.beginPath();
+                        ctx.moveTo(this.x, this.y);
+                        ctx.lineTo(this.x + this.speedX * 2, this.y - this.size * 6);
+                        ctx.stroke();
+                    } else if (particleType === 'matrix') {
+                        ctx.fillStyle = `rgba(0, 255, 0, ${this.opacity})`;
+                        ctx.font = `${this.size * 6}px monospace`;
+                        ctx.fillText(this.char, this.x, this.y);
+                    } else if (particleType === 'dots') {
+                        ctx.fillStyle = `rgba(255, 0, 0, ${this.opacity})`;
+                        ctx.beginPath();
+                        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                }
+            }
+
+            function initParticleArray() {
+                particlesArray = [];
+                let numberOfParticles = (canvas.width * canvas.height) / 6000; 
+                for (let i = 0; i < numberOfParticles; i++) {
+                    particlesArray.push(new Particle());
+                }
+            }
+
+            function animate() {
+                if (particleType === 'off') {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    return; 
+                }
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (let i = 0; i < particlesArray.length; i++) {
+                    particlesArray[i].update();
+                    particlesArray[i].draw();
+                }
+                animationFrameId = requestAnimationFrame(animate);
+            }
+
+            function startAnimation() {
+                if (animationFrameId) cancelAnimationFrame(animationFrameId);
+                initParticleArray();
+                animate();
+            }
+
+            startAnimation();
+
+            let pressTimer;
+            let isLongPress = false;
+
+            particleToggle.addEventListener('mousedown', () => {
+                isLongPress = false;
+                pressTimer = setTimeout(() => {
+                    isLongPress = true;
+                    menu.classList.add('active');
+                }, 400);
+            });
+
+            particleToggle.addEventListener('mouseup', () => {
+                clearTimeout(pressTimer);
+                if (!isLongPress) {
+                    menu.classList.toggle('active');
+                }
+            });
+
+            particleToggle.addEventListener('mouseleave', () => {
+                clearTimeout(pressTimer);
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!particleToggle.contains(e.target) && !menu.contains(e.target)) {
+                    menu.classList.remove('active');
+                }
+            });
+
+            menuButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    menuButtons.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    
+                    particleType = btn.getAttribute('data-type');
+                    
+                    if (particleType === 'snow') particleToggle.innerText = '❄️';
+                    else if (particleType === 'rain') particleToggle.innerText = '🌧️';
+                    else if (particleType === 'matrix') particleToggle.innerText = '🟩';
+                    else if (particleType === 'dots') particleToggle.innerText = '🔴';
+                    else particleToggle.innerText = '🚫';
+
+                    if (particleType !== 'off') {
+                        startAnimation();
+                    } else {
+                        if (animationFrameId) cancelAnimationFrame(animationFrameId);
+                        ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    }
+                    menu.classList.remove('active');
+                });
+            });
+
+            window.startAnimation = startAnimation;
+            window.setParticleType = (type) => { particleType = type; };
+        }
+
+        function initKonamiCode() {
+            const konamiCode = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight'];
+            let konamiIndex = 0;
+
+            window.addEventListener('keydown', (e) => {
+                if (e.key.startsWith('Arrow')) {
+                    e.preventDefault();
+                }
+
+                if (e.key === konamiCode[konamiIndex]) {
+                    konamiIndex++;
+                    if (konamiIndex === konamiCode.length) {
+                        document.body.classList.toggle('red-snow');
+                        
+                        document.body.style.transition = 'filter 0.2s';
+                        document.body.style.filter = 'brightness(1.5)';
+                        setTimeout(() => {
+                            document.body.style.filter = 'none';
+                        }, 200);
+
+                        konamiIndex = 0;
+                    }
+                } else {
+                    konamiIndex = 0;
+                }
+            });
+        }
+
+        function initNewYearToggle() {
+            const newYearToggle = document.getElementById('newyear-toggle');
+            const garland = document.getElementById('garland');
+            const winterFooter = document.getElementById('winter-footer');
+            const particleToggle = document.getElementById('particle-toggle');
+
+            newYearToggle.addEventListener('click', () => {
+                document.body.classList.toggle('new-year-mode');
+                
+                if (document.body.classList.contains('new-year-mode')) {
+                    garland.style.display = 'flex';
+                    winterFooter.style.display = 'block';
+                    newYearToggle.innerText = '🌴'; 
+                    
+                    document.body.classList.add('dark-mode');
+                    document.getElementById('theme-toggle').innerText = '☀️';
+                    
+                    window.setParticleType('snow');
+                    particleToggle.innerText = '❄️';
+                    window.startAnimation();
+                    
+                    const menuButtons = document.querySelectorAll('.particle-menu button');
+                    menuButtons.forEach(b => b.classList.remove('active'));
+                    document.querySelector('.particle-menu button[data-type="snow"]').classList.add('active');
+                } else {
+                    garland.style.display = 'none';
+                    winterFooter.style.display = 'none';
+                    newYearToggle.innerText = '🎄';
+                }
+            });
+        }
     </script>
 </body>
 </html>
