@@ -87,25 +87,36 @@
                 <button id="theme-toggle" title="Сменить тему">🌙</button>
             </div>
         </nav>
-    </header>
 
-    <div id="garland" style="display: none;">
-        <div class="wire"></div>
-        <div class="lights">
-            <div class="light red"></div>
-            <div class="light blue"></div>
-            <div class="light green"></div>
-            <div class="light yellow"></div>
-            <div class="light red"></div>
-            <div class="light blue"></div>
-            <div class="light green"></div>
-            <div class="light yellow"></div>
-            <div class="light red"></div>
-            <div class="light blue"></div>
-            <div class="light green"></div>
-            <div class="light yellow"></div>
+        <div class="header-snow" aria-hidden="true">
+            <svg viewBox="0 0 1440 44" preserveAspectRatio="none">
+                <defs>
+                    <linearGradient id="headerSnowGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#ffffff"/>
+                        <stop offset="100%" stop-color="#dbeafe"/>
+                    </linearGradient>
+                </defs>
+                <path fill="url(#headerSnowGrad)" d="M0,20 C60,8 120,8 180,18 C240,28 300,28 360,18 C420,8 480,8 540,18 C600,28 660,28 720,18 C780,8 840,8 900,18 C960,28 1020,28 1080,18 C1140,8 1200,8 1260,18 C1320,28 1380,28 1440,18 L1440,44 L0,44 Z"/>
+                <path fill="#e0f2fe" opacity="0.95" d="M118,25 L124,40 L130,25 Z M296,23 L301,34 L306,23 Z M512,26 L518,41 L524,26 Z M716,22 L722,36 L728,22 Z M932,26 L938,41 L944,26 Z M1152,23 L1157,34 L1162,23 Z M1336,25 L1342,40 L1348,25 Z"/>
+            </svg>
+        </div>
+</header>
+
+    <div id="garland" style="display: none;" aria-hidden="true">
+        <svg class="garland-wire" viewBox="0 0 1200 80" preserveAspectRatio="none">
+            <path d="M0,6 Q100,110 200,6 Q300,110 400,6 Q500,110 600,6 Q700,110 800,6 Q900,110 1000,6 Q1100,110 1200,6" fill="none" stroke="#0b1220" stroke-width="3" vector-effect="non-scaling-stroke"/>
+            <path d="M0,8 Q100,112 200,8 Q300,112 400,8 Q500,112 600,8 Q700,112 800,8 Q900,112 1000,8 Q1100,112 1200,8" fill="none" stroke="rgba(148,163,184,0.35)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+        </svg>
+        <div class="garland-bulbs">
+            <span class="g-bulb g-red"></span>
+            <span class="g-bulb g-gold"></span>
+            <span class="g-bulb g-blue"></span>
+            <span class="g-bulb g-green"></span>
+            <span class="g-bulb g-red"></span>
+            <span class="g-bulb g-gold"></span>
         </div>
     </div>
+
 
     <main class="error-page">
         <h1 class="error-code">404</h1>
@@ -121,93 +132,292 @@
         </a>
     </main>
 
-    <footer>
-        <p>&copy; 2026 Mini Viperr. <span>Все права защищены.</span></p>
-        
-        <div id="winter-footer" style="display: none;">
-            <svg class="snowdrift-back" viewBox="0 0 1440 320" preserveAspectRatio="none">
-                <path fill="#cbd5e1" d="M0,224L60,213.3C120,203,240,181,360,181.3C480,181,600,203,720,224C840,245,960,267,1080,250.7C1200,235,1320,181,1380,165.3L1440,160L1440,320L1380,320C1320,320,1200,320,1080,320C960,320,840,320,720,320C600,320,480,320,360,320C240,320,120,320,60,320L0,320Z"></path>
-            </svg>
+            <footer>
+        <p>&copy; 2026 Mini Viperr. <span{span_attrs}>Все права защищены.</span></p>
 
-            <svg class="snowdrift-front" viewBox="0 0 1440 320" preserveAspectRatio="none">
+        <div id="winter-footer" style="display: none;" aria-hidden="true">
+            <svg class="scene-defs" width="0" height="0" aria-hidden="true">
                 <defs>
-                    <linearGradient id="snowGradBg" x1="0%" y1="0%" x2="0%" y2="100%">
-                        <stop offset="0%" stop-color="#ffffff" />
-                        <stop offset="100%" stop-color="#e2e8f0" />
+                    <linearGradient id="sceneTreeGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#2fbf71"/>
+                        <stop offset="55%" stop-color="#15803d"/>
+                        <stop offset="100%" stop-color="#064e3b"/>
                     </linearGradient>
+                    <radialGradient id="sceneSnowGrad" cx="35%" cy="28%" r="75%">
+                        <stop offset="0%" stop-color="#ffffff"/>
+                        <stop offset="68%" stop-color="#f1f5f9"/>
+                        <stop offset="100%" stop-color="#b6c4d6"/>
+                    </radialGradient>
+                    <linearGradient id="sceneGroundGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#ffffff"/>
+                        <stop offset="100%" stop-color="#dbe7f5"/>
+                    </linearGradient>
+                    <filter id="sceneGlow" x="-60%" y="-60%" width="220%" height="220%">
+                        <feGaussianBlur stdDeviation="2.5" result="blur"/>
+                        <feMerge>
+                            <feMergeNode in="blur"/>
+                            <feMergeNode in="SourceGraphic"/>
+                        </feMerge>
+                    </filter>
                 </defs>
-                <path fill="url(#snowGradBg)" d="M0,256L48,261.3C96,267,192,277,288,256C384,235,480,181,576,170.7C672,160,768,192,864,213.3C960,235,1056,245,1152,234.7C1248,224,1344,192,1392,176L1440,160L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
             </svg>
-            
-            <div class="svg-decor snowman left">
-                <svg viewBox="0 0 120 140" width="100%" height="100%">
-                    <defs>
-                        <radialGradient id="snowBody1" cx="35%" cy="35%" r="65%">
-                            <stop offset="0%" stop-color="#ffffff"/>
-                            <stop offset="80%" stop-color="#f1f5f9"/>
-                            <stop offset="100%" stop-color="#94a3b8"/>
-                        </radialGradient>
-                    </defs>
-                    <ellipse cx="60" cy="130" rx="35" ry="10" fill="rgba(0,0,0,0.2)"/>
-                    <circle cx="60" cy="105" r="30" fill="url(#snowBody1)"/>
-                    <circle cx="60" cy="65" r="22" fill="url(#snowBody1)"/>
-                    <circle cx="60" cy="35" r="16" fill="url(#snowBody1)"/>
-                    <path d="M42 80 Q60 95 78 80 L75 70 L45 70 Z" fill="#ef4444"/>
-                    <path d="M75 70 L85 100 L78 102 L70 75 Z" fill="#b91c1c"/>
-                    <circle cx="54" cy="32" r="2.5" fill="#1e293b"/>
-                    <circle cx="66" cy="32" r="2.5" fill="#1e293b"/>
-                    <path d="M60 36 L75 39 L60 42 Z" fill="#f59e0b"/>
-                    <circle cx="60" cy="55" r="2.5" fill="#64748b"/>
-                    <circle cx="60" cy="65" r="2.5" fill="#64748b"/>
-                    <circle cx="60" cy="75" r="2.5" fill="#64748b"/>
-                    <path d="M40 60 L20 40" stroke="#451a03" stroke-width="4" stroke-linecap="round"/>
-                    <path d="M80 60 L100 45" stroke="#451a03" stroke-width="4" stroke-linecap="round"/>
-                </svg>
-            </div>
-            
-            <div class="svg-decor tree">
-                <svg viewBox="0 0 120 150" width="100%" height="100%">
-                    <defs>
-                        <linearGradient id="treeGreen" x1="0%" y1="0%" x2="0%" y2="100%">
-                            <stop offset="0%" stop-color="#15803d"/>
-                            <stop offset="100%" stop-color="#064e3b"/>
-                        </linearGradient>
-                    </defs>
-                    <ellipse cx="60" cy="140" rx="45" ry="12" fill="rgba(0,0,0,0.2)"/>
-                    <rect x="52" y="110" width="16" height="25" fill="#451a03" rx="4"/>
-                    <path d="M60 10 L25 60 L95 60 Z" fill="url(#treeGreen)"/>
-                    <path d="M60 40 L15 95 L105 95 Z" fill="url(#treeGreen)"/>
-                    <path d="M60 70 L5 130 L115 130 Z" fill="url(#treeGreen)"/>
-                    <path d="M60 10 L25 60 L45 60 Q60 45 75 60 L95 60 Z" fill="#ffffff" opacity="0.9"/>
-                    <path d="M60 40 L15 95 L40 95 Q60 75 80 95 L105 95 Z" fill="#ffffff" opacity="0.9"/>
-                    <path d="M60 70 L5 130 L35 130 Q60 100 85 130 L115 130 Z" fill="#ffffff" opacity="0.9"/>
-                    <circle cx="60" cy="10" r="6" fill="#fef08a" stroke="#ca8a04" stroke-width="1"/>
-                    <circle cx="45" cy="55" r="3.5" fill="#ef4444"/>
-                    <circle cx="75" cy="55" r="3.5" fill="#3b82f6"/>
-                    <circle cx="35" cy="85" r="4" fill="#fef08a"/>
-                    <circle cx="85" cy="85" r="4" fill="#ef4444"/>
-                    <circle cx="60" cy="115" r="4.5" fill="#3b82f6"/>
-                </svg>
-            </div>
 
-            <div class="svg-decor snowman right">
-                <svg viewBox="0 0 120 140" width="100%" height="100%">
-                    <ellipse cx="60" cy="130" rx="35" ry="10" fill="rgba(0,0,0,0.2)"/>
-                    <circle cx="60" cy="105" r="30" fill="url(#snowBody1)"/>
-                    <circle cx="60" cy="65" r="22" fill="url(#snowBody1)"/>
-                    <circle cx="60" cy="35" r="16" fill="url(#snowBody1)"/>
-                    <path d="M42 80 Q60 95 78 80 L75 70 L45 70 Z" fill="#22c55e"/>
-                    <path d="M75 70 L85 100 L78 102 L70 75 Z" fill="#16a34a"/>
-                    <circle cx="54" cy="32" r="2.5" fill="#1e293b"/>
-                    <circle cx="66" cy="32" r="2.5" fill="#1e293b"/>
-                    <path d="M60 36 L75 39 L60 42 Z" fill="#f59e0b"/>
-                    <circle cx="60" cy="55" r="2.5" fill="#64748b"/>
-                    <circle cx="60" cy="65" r="2.5" fill="#64748b"/>
-                    <circle cx="60" cy="75" r="2.5" fill="#64748b"/>
-                    <path d="M40 60 L20 45" stroke="#451a03" stroke-width="4" stroke-linecap="round"/>
-                    <path d="M80 60 L100 40" stroke="#451a03" stroke-width="4" stroke-linecap="round"/>
-                </svg>
-            </div>
+            <svg class="scene-hills" viewBox="0 0 1440 200" preserveAspectRatio="none">
+                <path fill="#15233c" d="M0,120 C120,80 240,70 360,96 C480,122 600,70 720,78 C840,86 960,130 1080,118 C1200,106 1320,66 1440,88 L1440,200 L0,200 Z"/>
+                <path fill="#1d3050" d="M0,150 C120,120 240,126 360,142 C480,158 600,124 720,132 C840,140 960,168 1080,158 C1200,148 1320,120 1440,136 L1440,200 L0,200 Z"/>
+            </svg>
+
+        <div class="scene-item scene-tree scene-tree--far scene-tree--far-left">
+            <svg viewBox="0 0 180 260" class="tree-art" focusable="false">
+              <ellipse cx="90" cy="247" rx="62" ry="11" fill="rgba(2,6,23,0.45)"/>
+              <rect x="80" y="218" width="20" height="32" rx="4" fill="#4a2c12"/>
+              <path d="M90,152 L14,236 L166,236 Z" fill="url(#sceneTreeGrad)"/>
+              <path d="M90,152 L166,236 L90,236 Z" fill="#022c22" opacity="0.32"/>
+              <path d="M90,152 L14,236" stroke="#f8fafc" stroke-width="8" stroke-linecap="round" opacity="0.92"/>
+              <path d="M90,152 L166,236" stroke="#f8fafc" stroke-width="8" stroke-linecap="round" opacity="0.92"/>
+              <path d="M90,112 L28,198 L152,198 Z" fill="url(#sceneTreeGrad)"/>
+              <path d="M90,112 L152,198 L90,198 Z" fill="#022c22" opacity="0.32"/>
+              <path d="M90,112 L28,198" stroke="#f8fafc" stroke-width="8" stroke-linecap="round" opacity="0.92"/>
+              <path d="M90,112 L152,198" stroke="#f8fafc" stroke-width="8" stroke-linecap="round" opacity="0.92"/>
+              <path d="M90,74 L40,160 L140,160 Z" fill="url(#sceneTreeGrad)"/>
+              <path d="M90,74 L140,160 L90,160 Z" fill="#022c22" opacity="0.32"/>
+              <path d="M90,74 L40,160" stroke="#f8fafc" stroke-width="8" stroke-linecap="round" opacity="0.92"/>
+              <path d="M90,74 L140,160" stroke="#f8fafc" stroke-width="8" stroke-linecap="round" opacity="0.92"/>
+              <path d="M90,36 L54,118 L126,118 Z" fill="url(#sceneTreeGrad)"/>
+              <path d="M90,36 L126,118 L90,118 Z" fill="#022c22" opacity="0.32"/>
+              <path d="M90,36 L54,118" stroke="#f8fafc" stroke-width="8" stroke-linecap="round" opacity="0.92"/>
+              <path d="M90,36 L126,118" stroke="#f8fafc" stroke-width="8" stroke-linecap="round" opacity="0.92"/>
+              <path d="M56,120 Q90,136 124,120" stroke="#fbbf24" stroke-width="1.4" fill="none" opacity="0.6"/>
+              <path d="M42,162 Q90,182 138,162" stroke="#fbbf24" stroke-width="1.4" fill="none" opacity="0.6"/>
+              <path d="M26,200 Q90,224 154,200" stroke="#fbbf24" stroke-width="1.4" fill="none" opacity="0.55"/>
+              <g class="tree-lights">
+                <circle cx="90" cy="98" r="4" fill="#fbbf24" filter="url(#sceneGlow)"/>
+                <circle cx="72" cy="138" r="4" fill="#ef4444" filter="url(#sceneGlow)"/>
+                <circle cx="108" cy="140" r="4" fill="#38bdf8" filter="url(#sceneGlow)"/>
+                <circle cx="56" cy="176" r="4.5" fill="#fde047" filter="url(#sceneGlow)"/>
+                <circle cx="124" cy="178" r="4" fill="#f43f5e" filter="url(#sceneGlow)"/>
+                <circle cx="44" cy="214" r="4.5" fill="#60a5fa" filter="url(#sceneGlow)"/>
+                <circle cx="90" cy="204" r="4" fill="#f43f5e" filter="url(#sceneGlow)"/>
+                <circle cx="136" cy="216" r="4" fill="#fbbf24" filter="url(#sceneGlow)"/>
+              </g>
+              <circle cx="54" cy="118" r="3.2" fill="#f8fafc"/>
+              <circle cx="126" cy="118" r="3.2" fill="#f8fafc"/>
+              <circle cx="40" cy="160" r="3.2" fill="#f8fafc"/>
+              <circle cx="140" cy="160" r="3.2" fill="#f8fafc"/>
+              <circle cx="28" cy="198" r="3.2" fill="#f8fafc"/>
+              <circle cx="152" cy="198" r="3.2" fill="#f8fafc"/>
+              <circle cx="14" cy="236" r="3.6" fill="#f8fafc"/>
+              <circle cx="166" cy="236" r="3.6" fill="#f8fafc"/>
+              <g class="tree-star" filter="url(#sceneGlow)">
+                <polygon points="90,10 96,24 112,26 100,36 104,52 90,44 76,52 80,36 68,26 84,24" fill="#fde047" stroke="#f59e0b" stroke-width="1.5"/>
+              </g>
+            </svg>
+
+        </div>
+        <div class="scene-item scene-tree scene-tree--far scene-tree--far-right">
+            <svg viewBox="0 0 180 260" class="tree-art" focusable="false">
+              <ellipse cx="90" cy="247" rx="62" ry="11" fill="rgba(2,6,23,0.45)"/>
+              <rect x="80" y="218" width="20" height="32" rx="4" fill="#4a2c12"/>
+              <path d="M90,152 L14,236 L166,236 Z" fill="url(#sceneTreeGrad)"/>
+              <path d="M90,152 L166,236 L90,236 Z" fill="#022c22" opacity="0.32"/>
+              <path d="M90,152 L14,236" stroke="#f8fafc" stroke-width="8" stroke-linecap="round" opacity="0.92"/>
+              <path d="M90,152 L166,236" stroke="#f8fafc" stroke-width="8" stroke-linecap="round" opacity="0.92"/>
+              <path d="M90,112 L28,198 L152,198 Z" fill="url(#sceneTreeGrad)"/>
+              <path d="M90,112 L152,198 L90,198 Z" fill="#022c22" opacity="0.32"/>
+              <path d="M90,112 L28,198" stroke="#f8fafc" stroke-width="8" stroke-linecap="round" opacity="0.92"/>
+              <path d="M90,112 L152,198" stroke="#f8fafc" stroke-width="8" stroke-linecap="round" opacity="0.92"/>
+              <path d="M90,74 L40,160 L140,160 Z" fill="url(#sceneTreeGrad)"/>
+              <path d="M90,74 L140,160 L90,160 Z" fill="#022c22" opacity="0.32"/>
+              <path d="M90,74 L40,160" stroke="#f8fafc" stroke-width="8" stroke-linecap="round" opacity="0.92"/>
+              <path d="M90,74 L140,160" stroke="#f8fafc" stroke-width="8" stroke-linecap="round" opacity="0.92"/>
+              <path d="M90,36 L54,118 L126,118 Z" fill="url(#sceneTreeGrad)"/>
+              <path d="M90,36 L126,118 L90,118 Z" fill="#022c22" opacity="0.32"/>
+              <path d="M90,36 L54,118" stroke="#f8fafc" stroke-width="8" stroke-linecap="round" opacity="0.92"/>
+              <path d="M90,36 L126,118" stroke="#f8fafc" stroke-width="8" stroke-linecap="round" opacity="0.92"/>
+              <path d="M56,120 Q90,136 124,120" stroke="#fbbf24" stroke-width="1.4" fill="none" opacity="0.6"/>
+              <path d="M42,162 Q90,182 138,162" stroke="#fbbf24" stroke-width="1.4" fill="none" opacity="0.6"/>
+              <path d="M26,200 Q90,224 154,200" stroke="#fbbf24" stroke-width="1.4" fill="none" opacity="0.55"/>
+              <g class="tree-lights">
+                <circle cx="90" cy="98" r="4" fill="#fbbf24" filter="url(#sceneGlow)"/>
+                <circle cx="72" cy="138" r="4" fill="#ef4444" filter="url(#sceneGlow)"/>
+                <circle cx="108" cy="140" r="4" fill="#38bdf8" filter="url(#sceneGlow)"/>
+                <circle cx="56" cy="176" r="4.5" fill="#fde047" filter="url(#sceneGlow)"/>
+                <circle cx="124" cy="178" r="4" fill="#f43f5e" filter="url(#sceneGlow)"/>
+                <circle cx="44" cy="214" r="4.5" fill="#60a5fa" filter="url(#sceneGlow)"/>
+                <circle cx="90" cy="204" r="4" fill="#f43f5e" filter="url(#sceneGlow)"/>
+                <circle cx="136" cy="216" r="4" fill="#fbbf24" filter="url(#sceneGlow)"/>
+              </g>
+              <circle cx="54" cy="118" r="3.2" fill="#f8fafc"/>
+              <circle cx="126" cy="118" r="3.2" fill="#f8fafc"/>
+              <circle cx="40" cy="160" r="3.2" fill="#f8fafc"/>
+              <circle cx="140" cy="160" r="3.2" fill="#f8fafc"/>
+              <circle cx="28" cy="198" r="3.2" fill="#f8fafc"/>
+              <circle cx="152" cy="198" r="3.2" fill="#f8fafc"/>
+              <circle cx="14" cy="236" r="3.6" fill="#f8fafc"/>
+              <circle cx="166" cy="236" r="3.6" fill="#f8fafc"/>
+              <g class="tree-star" filter="url(#sceneGlow)">
+                <polygon points="90,10 96,24 112,26 100,36 104,52 90,44 76,52 80,36 68,26 84,24" fill="#fde047" stroke="#f59e0b" stroke-width="1.5"/>
+              </g>
+            </svg>
+
+        </div>
+        <div class="scene-item scene-tree scene-tree--left">
+            <svg viewBox="0 0 180 260" class="tree-art" focusable="false">
+              <ellipse cx="90" cy="247" rx="62" ry="11" fill="rgba(2,6,23,0.45)"/>
+              <rect x="80" y="218" width="20" height="32" rx="4" fill="#4a2c12"/>
+              <path d="M90,152 L14,236 L166,236 Z" fill="url(#sceneTreeGrad)"/>
+              <path d="M90,152 L166,236 L90,236 Z" fill="#022c22" opacity="0.32"/>
+              <path d="M90,152 L14,236" stroke="#f8fafc" stroke-width="8" stroke-linecap="round" opacity="0.92"/>
+              <path d="M90,152 L166,236" stroke="#f8fafc" stroke-width="8" stroke-linecap="round" opacity="0.92"/>
+              <path d="M90,112 L28,198 L152,198 Z" fill="url(#sceneTreeGrad)"/>
+              <path d="M90,112 L152,198 L90,198 Z" fill="#022c22" opacity="0.32"/>
+              <path d="M90,112 L28,198" stroke="#f8fafc" stroke-width="8" stroke-linecap="round" opacity="0.92"/>
+              <path d="M90,112 L152,198" stroke="#f8fafc" stroke-width="8" stroke-linecap="round" opacity="0.92"/>
+              <path d="M90,74 L40,160 L140,160 Z" fill="url(#sceneTreeGrad)"/>
+              <path d="M90,74 L140,160 L90,160 Z" fill="#022c22" opacity="0.32"/>
+              <path d="M90,74 L40,160" stroke="#f8fafc" stroke-width="8" stroke-linecap="round" opacity="0.92"/>
+              <path d="M90,74 L140,160" stroke="#f8fafc" stroke-width="8" stroke-linecap="round" opacity="0.92"/>
+              <path d="M90,36 L54,118 L126,118 Z" fill="url(#sceneTreeGrad)"/>
+              <path d="M90,36 L126,118 L90,118 Z" fill="#022c22" opacity="0.32"/>
+              <path d="M90,36 L54,118" stroke="#f8fafc" stroke-width="8" stroke-linecap="round" opacity="0.92"/>
+              <path d="M90,36 L126,118" stroke="#f8fafc" stroke-width="8" stroke-linecap="round" opacity="0.92"/>
+              <path d="M56,120 Q90,136 124,120" stroke="#fbbf24" stroke-width="1.4" fill="none" opacity="0.6"/>
+              <path d="M42,162 Q90,182 138,162" stroke="#fbbf24" stroke-width="1.4" fill="none" opacity="0.6"/>
+              <path d="M26,200 Q90,224 154,200" stroke="#fbbf24" stroke-width="1.4" fill="none" opacity="0.55"/>
+              <g class="tree-lights">
+                <circle cx="90" cy="98" r="4" fill="#fbbf24" filter="url(#sceneGlow)"/>
+                <circle cx="72" cy="138" r="4" fill="#ef4444" filter="url(#sceneGlow)"/>
+                <circle cx="108" cy="140" r="4" fill="#38bdf8" filter="url(#sceneGlow)"/>
+                <circle cx="56" cy="176" r="4.5" fill="#fde047" filter="url(#sceneGlow)"/>
+                <circle cx="124" cy="178" r="4" fill="#f43f5e" filter="url(#sceneGlow)"/>
+                <circle cx="44" cy="214" r="4.5" fill="#60a5fa" filter="url(#sceneGlow)"/>
+                <circle cx="90" cy="204" r="4" fill="#f43f5e" filter="url(#sceneGlow)"/>
+                <circle cx="136" cy="216" r="4" fill="#fbbf24" filter="url(#sceneGlow)"/>
+              </g>
+              <circle cx="54" cy="118" r="3.2" fill="#f8fafc"/>
+              <circle cx="126" cy="118" r="3.2" fill="#f8fafc"/>
+              <circle cx="40" cy="160" r="3.2" fill="#f8fafc"/>
+              <circle cx="140" cy="160" r="3.2" fill="#f8fafc"/>
+              <circle cx="28" cy="198" r="3.2" fill="#f8fafc"/>
+              <circle cx="152" cy="198" r="3.2" fill="#f8fafc"/>
+              <circle cx="14" cy="236" r="3.6" fill="#f8fafc"/>
+              <circle cx="166" cy="236" r="3.6" fill="#f8fafc"/>
+              <g class="tree-star" filter="url(#sceneGlow)">
+                <polygon points="90,10 96,24 112,26 100,36 104,52 90,44 76,52 80,36 68,26 84,24" fill="#fde047" stroke="#f59e0b" stroke-width="1.5"/>
+              </g>
+            </svg>
+
+        </div>
+        <div class="scene-item scene-snowman">
+            <svg viewBox="0 0 180 240" class="snowman-art" focusable="false">
+              <defs>
+                <linearGradient id="carrotGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#fb923c"/>
+                  <stop offset="100%" stop-color="#ea580c"/>
+                </linearGradient>
+                <linearGradient id="hatGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#334155"/>
+                  <stop offset="100%" stop-color="#0f172a"/>
+                </linearGradient>
+              </defs>
+              <ellipse cx="90" cy="228" rx="62" ry="10" fill="rgba(2,6,23,0.45)"/>
+              <circle cx="90" cy="180" r="48" fill="url(#sceneSnowGrad)"/>
+              <circle cx="90" cy="118" r="36" fill="url(#sceneSnowGrad)"/>
+              <circle cx="90" cy="64" r="28" fill="url(#sceneSnowGrad)"/>
+              <circle cx="90" cy="104" r="4" fill="#1e293b"/>
+              <circle cx="90" cy="126" r="4" fill="#1e293b"/>
+              <circle cx="90" cy="148" r="4.5" fill="#1e293b"/>
+              <path d="M54,106 L24,86" stroke="#78350f" stroke-width="5" stroke-linecap="round"/>
+              <path d="M24,86 L12,76 M24,86 L32,72" stroke="#78350f" stroke-width="3" stroke-linecap="round"/>
+              <path d="M126,106 L156,86" stroke="#78350f" stroke-width="5" stroke-linecap="round"/>
+              <path d="M156,86 L168,76 M156,86 L148,72" stroke="#78350f" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="54" cy="106" r="3" fill="#e2e8f0"/>
+              <circle cx="126" cy="106" r="3" fill="#e2e8f0"/>
+              <path d="M62,88 Q90,104 118,88 L116,80 Q90,94 64,80 Z" fill="#dc2626"/>
+              <path d="M104,94 Q120,110 114,136 L103,132 Q108,112 96,102 Z" fill="#b91c1c"/>
+              <path d="M103,132 L114,136 M104,127 L115,131" stroke="#fca5a5" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="80" cy="58" r="3.2" fill="#0f172a"/>
+              <circle cx="100" cy="58" r="3.2" fill="#0f172a"/>
+              <circle cx="81" cy="57" r="0.9" fill="#ffffff"/>
+              <circle cx="101" cy="57" r="0.9" fill="#ffffff"/>
+              <path d="M90,64 L112,70 L90,76 Z" fill="url(#carrotGrad)"/>
+              <g fill="#0f172a">
+                <circle cx="77" cy="82" r="1.7"/>
+                <circle cx="84" cy="87" r="1.7"/>
+                <circle cx="90" cy="89" r="1.7"/>
+                <circle cx="96" cy="87" r="1.7"/>
+                <circle cx="103" cy="82" r="1.7"/>
+              </g>
+              <rect x="60" y="34" width="60" height="8" rx="4" fill="url(#hatGrad)"/>
+              <rect x="68" y="8" width="44" height="28" rx="5" fill="url(#hatGrad)"/>
+              <rect x="68" y="26" width="44" height="6" fill="#dc2626"/>
+              <path d="M60,34 Q90,28 120,34 L120,39 Q90,44 60,39 Z" fill="#f8fafc" opacity="0.92"/>
+              <path d="M68,10 Q90,4 112,10 L112,15 Q90,11 68,15 Z" fill="#f8fafc" opacity="0.85"/>
+              <path d="M64,86 Q76,92 90,92" stroke="#ffffff" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.7"/>
+              <circle cx="90" cy="210" r="3" fill="#ffffff" opacity="0.8"/>
+            </svg>
+
+        </div>
+        <div class="scene-item scene-tree scene-tree--right">
+            <svg viewBox="0 0 180 260" class="tree-art" focusable="false">
+              <ellipse cx="90" cy="247" rx="62" ry="11" fill="rgba(2,6,23,0.45)"/>
+              <rect x="80" y="218" width="20" height="32" rx="4" fill="#4a2c12"/>
+              <path d="M90,152 L14,236 L166,236 Z" fill="url(#sceneTreeGrad)"/>
+              <path d="M90,152 L166,236 L90,236 Z" fill="#022c22" opacity="0.32"/>
+              <path d="M90,152 L14,236" stroke="#f8fafc" stroke-width="8" stroke-linecap="round" opacity="0.92"/>
+              <path d="M90,152 L166,236" stroke="#f8fafc" stroke-width="8" stroke-linecap="round" opacity="0.92"/>
+              <path d="M90,112 L28,198 L152,198 Z" fill="url(#sceneTreeGrad)"/>
+              <path d="M90,112 L152,198 L90,198 Z" fill="#022c22" opacity="0.32"/>
+              <path d="M90,112 L28,198" stroke="#f8fafc" stroke-width="8" stroke-linecap="round" opacity="0.92"/>
+              <path d="M90,112 L152,198" stroke="#f8fafc" stroke-width="8" stroke-linecap="round" opacity="0.92"/>
+              <path d="M90,74 L40,160 L140,160 Z" fill="url(#sceneTreeGrad)"/>
+              <path d="M90,74 L140,160 L90,160 Z" fill="#022c22" opacity="0.32"/>
+              <path d="M90,74 L40,160" stroke="#f8fafc" stroke-width="8" stroke-linecap="round" opacity="0.92"/>
+              <path d="M90,74 L140,160" stroke="#f8fafc" stroke-width="8" stroke-linecap="round" opacity="0.92"/>
+              <path d="M90,36 L54,118 L126,118 Z" fill="url(#sceneTreeGrad)"/>
+              <path d="M90,36 L126,118 L90,118 Z" fill="#022c22" opacity="0.32"/>
+              <path d="M90,36 L54,118" stroke="#f8fafc" stroke-width="8" stroke-linecap="round" opacity="0.92"/>
+              <path d="M90,36 L126,118" stroke="#f8fafc" stroke-width="8" stroke-linecap="round" opacity="0.92"/>
+              <path d="M56,120 Q90,136 124,120" stroke="#fbbf24" stroke-width="1.4" fill="none" opacity="0.6"/>
+              <path d="M42,162 Q90,182 138,162" stroke="#fbbf24" stroke-width="1.4" fill="none" opacity="0.6"/>
+              <path d="M26,200 Q90,224 154,200" stroke="#fbbf24" stroke-width="1.4" fill="none" opacity="0.55"/>
+              <g class="tree-lights">
+                <circle cx="90" cy="98" r="4" fill="#fbbf24" filter="url(#sceneGlow)"/>
+                <circle cx="72" cy="138" r="4" fill="#ef4444" filter="url(#sceneGlow)"/>
+                <circle cx="108" cy="140" r="4" fill="#38bdf8" filter="url(#sceneGlow)"/>
+                <circle cx="56" cy="176" r="4.5" fill="#fde047" filter="url(#sceneGlow)"/>
+                <circle cx="124" cy="178" r="4" fill="#f43f5e" filter="url(#sceneGlow)"/>
+                <circle cx="44" cy="214" r="4.5" fill="#60a5fa" filter="url(#sceneGlow)"/>
+                <circle cx="90" cy="204" r="4" fill="#f43f5e" filter="url(#sceneGlow)"/>
+                <circle cx="136" cy="216" r="4" fill="#fbbf24" filter="url(#sceneGlow)"/>
+              </g>
+              <circle cx="54" cy="118" r="3.2" fill="#f8fafc"/>
+              <circle cx="126" cy="118" r="3.2" fill="#f8fafc"/>
+              <circle cx="40" cy="160" r="3.2" fill="#f8fafc"/>
+              <circle cx="140" cy="160" r="3.2" fill="#f8fafc"/>
+              <circle cx="28" cy="198" r="3.2" fill="#f8fafc"/>
+              <circle cx="152" cy="198" r="3.2" fill="#f8fafc"/>
+              <circle cx="14" cy="236" r="3.6" fill="#f8fafc"/>
+              <circle cx="166" cy="236" r="3.6" fill="#f8fafc"/>
+              <g class="tree-star" filter="url(#sceneGlow)">
+                <polygon points="90,10 96,24 112,26 100,36 104,52 90,44 76,52 80,36 68,26 84,24" fill="#fde047" stroke="#f59e0b" stroke-width="1.5"/>
+              </g>
+            </svg>
+
+        </div>
+
+            <svg class="scene-front" viewBox="0 0 1440 200" preserveAspectRatio="none">
+                <path fill="#c7d6e8" opacity="0.9" d="M0,150 C110,132 220,158 340,164 C460,170 560,140 680,146 C800,152 900,176 1020,172 C1140,168 1300,142 1440,154 L1440,200 L0,200 Z"/>
+                <path fill="url(#sceneGroundGrad)" d="M0,176 C110,164 220,184 340,186 C460,188 560,166 680,170 C800,174 900,192 1020,189 C1140,186 1300,166 1440,176 L1440,200 L0,200 Z"/>
+                <g class="scene-sparkles" fill="#ffffff" opacity="0.9">
+                    <circle cx="180" cy="188" r="1.6"/>
+                    <circle cx="330" cy="180" r="1.2"/>
+                    <circle cx="520" cy="190" r="1.5"/>
+                    <circle cx="760" cy="184" r="1.3"/>
+                    <circle cx="980" cy="192" r="1.6"/>
+                    <circle cx="1230" cy="184" r="1.2"/>
+                </g>
+            </svg>
         </div>
     </footer>
 
@@ -237,6 +447,12 @@
             initParticles();
             initNewYearToggle();
             initKonamiCode();
+
+            setTimeout(() => {
+                if (!document.body.classList.contains('new-year-mode')) {
+                    document.getElementById('newyear-toggle').click();
+                }
+            }, 100);
         });
 
         function initMobileMenu() {
@@ -551,7 +767,7 @@
                 document.body.classList.toggle('new-year-mode');
                 
                 if (document.body.classList.contains('new-year-mode')) {
-                    garland.style.display = 'flex';
+                    garland.style.display = 'block';
                     winterFooter.style.display = 'block';
                     newYearToggle.innerText = '🌴'; 
                     

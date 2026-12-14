@@ -686,7 +686,7 @@ function initNewYearToggle() {
         document.body.classList.toggle('new-year-mode');
         
         if (document.body.classList.contains('new-year-mode')) {
-            garland.style.display = 'flex';
+            garland.style.display = 'block';
             winterFooter.style.display = 'block';
             newYearToggle.innerText = '🌴'; 
             
