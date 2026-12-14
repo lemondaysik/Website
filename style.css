@@ -596,28 +596,6 @@ body.new-year-mode .btn-discord, body.new-year-mode .btn-telegram { background: 
 #scrollToTop:hover { transform: scale(1.1); box-shadow: 0 0 25px var(--primary-color); }
 
 /* ========================================== */
-/* СНЕГ НА ШАПКЕ САЙТА (Новогодний режим)      */
-/* ========================================== */
-
-.header-snow {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -10px;
-    height: 24px;
-    z-index: 1;
-    display: none;
-    pointer-events: none;
-    filter: drop-shadow(0 5px 8px rgba(2, 6, 23, 0.45));
-}
-
-body.new-year-mode .header-snow { display: block; }
-
-.header-snow svg { display: block; width: 100%; height: 100%; overflow: visible; }
-
-body.new-year-mode header { border-bottom-color: transparent; }
-
-/* ========================================== */
 /* ГИРЛЯНДА ПОД ШАПКОЙ                        */
 /* ========================================== */
 
@@ -1078,8 +1056,6 @@ input:focus-visible {
 }
 
 @media (max-width: 860px) {
-    .header-snow { bottom: -8px; height: 18px; }
-
     .lang-btn::after { display: none; }
 
     #garland { top: 58px; height: 56px; }
