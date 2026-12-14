@@ -55,6 +55,14 @@
         .error-contacts a:hover {
             text-decoration: underline;
         }
+
+        @media (max-width: 860px) {
+            .error-page { padding: 2.5rem 1rem; min-height: 50vh; }
+            .error-code { font-size: 5.5rem; }
+            .error-title { font-size: 1.35rem; }
+            .error-desc { font-size: 1rem; }
+            .error-contacts { padding: 15px; }
+        }
     </style>
 </head>
 <body>
@@ -67,8 +75,11 @@
             <img src="images/3.png" alt="Logo" class="logo-img">
             <div class="logo-text">Mini Viperr</div>
         </div>
-        <nav>
-            <a href="index.html" class="lang-btn" style="margin-left: 0; border-left: none;">Вернуться на главную</a>
+        <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-nav">
+            <span></span><span></span><span></span>
+        </button>
+        <nav id="main-nav">
+            <a href="index.html">Вернуться на главную</a>
             
             <div class="nav-controls">
                 <button id="newyear-toggle" title="Новогодний режим">🎄</button>
@@ -221,11 +232,46 @@
                 }
             });
 
+            initMobileMenu();
             initCustomCursor();
             initParticles();
             initNewYearToggle();
             initKonamiCode();
         });
+
+        function initMobileMenu() {
+            const menuToggle = document.getElementById('menu-toggle');
+            const mainNav = document.getElementById('main-nav');
+            if (!menuToggle || !mainNav) return;
+
+            const setOpen = (open) => {
+                mainNav.classList.toggle('open', open);
+                document.body.classList.toggle('menu-open', open);
+                menuToggle.setAttribute('aria-expanded', String(open));
+            };
+
+            menuToggle.addEventListener('click', () => {
+                setOpen(!mainNav.classList.contains('open'));
+            });
+
+            mainNav.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => setOpen(false));
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!mainNav.contains(e.target) && !menuToggle.contains(e.target)) {
+                    setOpen(false);
+                }
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') setOpen(false);
+            });
+
+            window.addEventListener('resize', () => {
+                if (window.innerWidth > 860) setOpen(false);
+            });
+        }
 
         function initCustomCursor() {
             const cursor = document.querySelector('.custom-cursor');

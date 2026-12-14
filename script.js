@@ -143,6 +143,7 @@ document.addEventListener("DOMContentLoaded", () => {
         startTypewriter('ru');
     }
 
+    initMobileMenu();
     initCustomCursor();
     initParticles();
     initNewYearToggle();
@@ -163,6 +164,10 @@ function showPage(pageId) {
     sections.forEach(sec => sec.style.display = 'none');
     const target = document.getElementById('page-' + pageId);
     target.style.display = 'block';
+
+    document.querySelectorAll('#main-nav > a').forEach(link => link.classList.remove('active'));
+    const activeLink = document.getElementById('nav-' + pageId);
+    if (activeLink) activeLink.classList.add('active');
     
     target.style.animation = 'none';
     target.offsetHeight; 
@@ -281,7 +286,7 @@ function startTypewriter(lang = 'ru') {
 
     function typeWriter() {
         if (i < text.length) {
-            textSpan.innerHTML += text.charAt(i).replace(' ', '&nbsp;');
+            textSpan.textContent += text.charAt(i);
             i++;
             setTimeout(typeWriter, speed);
         } else {
@@ -312,7 +317,7 @@ function typewriterEffect(elementId, text, isHtml = false) {
     
     function typeWriter() {
         if (i < textToType.length) {
-            element.innerHTML += textToType.charAt(i).replace(' ', '&nbsp;');
+            element.textContent += textToType.charAt(i);
             i++;
             setTimeout(typeWriter, speed);
         } else {
@@ -634,6 +639,40 @@ function initKonamiCode() {
         } else {
             konamiIndex = 0;
         }
+    });
+}
+
+function initMobileMenu() {
+    const menuToggle = document.getElementById('menu-toggle');
+    const mainNav = document.getElementById('main-nav');
+    if (!menuToggle || !mainNav) return;
+
+    const setOpen = (open) => {
+        mainNav.classList.toggle('open', open);
+        document.body.classList.toggle('menu-open', open);
+        menuToggle.setAttribute('aria-expanded', String(open));
+    };
+
+    menuToggle.addEventListener('click', () => {
+        setOpen(!mainNav.classList.contains('open'));
+    });
+
+    mainNav.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => setOpen(false));
+    });
+
+    document.addEventListener('click', (e) => {
+        if (!mainNav.contains(e.target) && !menuToggle.contains(e.target)) {
+            setOpen(false);
+        }
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') setOpen(false);
+    });
+
+    window.addEventListener('resize', () => {
+        if (window.innerWidth > 860) setOpen(false);
     });
 }
 

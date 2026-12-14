@@ -24,8 +24,11 @@
             <img src="images/3.png" alt="Logo" class="logo-img">
             <div class="logo-text">Mini Viperr</div>
         </div>
-        <nav>
-            <a href="#" onclick="showPage('home'); return false;" id="nav-home">Главная</a>
+        <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-nav">
+            <span></span><span></span><span></span>
+        </button>
+        <nav id="main-nav">
+            <a href="#" onclick="showPage('home'); return false;" id="nav-home" class="active">Главная</a>
             <a href="#" onclick="showPage('important'); return false;" id="nav-important">Важное</a>
             <a href="#" onclick="showPage('donate'); return false;" id="nav-donate">Донатик</a>
             
