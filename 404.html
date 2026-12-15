@@ -5,14 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Страница не найдена. Вернитесь на главную сайта Mini Viperr.">
     <title>404 - Страница не найдена</title>
-    <link rel="icon" href="images/images12333.jpg" type="image/jpeg">
-    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="/images/images12333.jpg" type="image/jpeg">
+    <link rel="manifest" href="/manifest.json">
     <meta name="theme-color" content="#07101f">
-    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Mini Viperr">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="/style.css">
     <style>
         .error-page {
             text-align: center;
@@ -79,14 +79,14 @@
 
     <header>
         <div class="logo-container">
-            <img src="images/3.png" alt="Logo" class="logo-img">
+            <img src="/images/3.png" alt="Logo" class="logo-img">
             <div class="logo-text">Mini Viperr</div>
         </div>
         <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-nav">
             <span></span><span></span><span></span>
         </button>
         <nav id="main-nav">
-            <a href="index.html">Вернуться на главную</a>
+            <a href="/">Вернуться на главную</a>
             
             <div class="nav-controls">
                 <button id="newyear-toggle" title="Новогодний режим">🎄</button>
@@ -122,7 +122,7 @@
             <p>Если вы не можете попасть на сайт, то можете обратиться в ТГ <a href="https://t.me/miniviperr" target="_blank">@miniviperr</a> или в наш <a href="https://discord.gg/zQUdWaAyV5" target="_blank">Discord канал</a>.</p>
         </div>
 
-        <a href="index.html" class="btn-link btn-telegram" style="align-self: center; padding: 15px 30px; font-size: 1.1rem;">
+        <a href="/" class="btn-link btn-telegram" style="align-self: center; padding: 15px 30px; font-size: 1.1rem;">
             На главную
         </a>
     </main>
@@ -843,7 +843,7 @@
 
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
-                navigator.serviceWorker.register('sw.js').catch(() => {});
+                navigator.serviceWorker.register('/sw.js').catch(() => {});
             });
         }
     </script>
