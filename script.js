@@ -147,6 +147,7 @@ document.addEventListener("DOMContentLoaded", () => {
     initCustomCursor();
     initParticles();
     initNewYearToggle();
+    initWinterReflections();
     init3DTilt();
     initKonamiCode();
     startNewYearTimer();
@@ -705,5 +706,18 @@ function initNewYearToggle() {
             winterFooter.style.display = 'none';
             newYearToggle.innerText = '🎄';
         }
+    });
+}
+
+function initWinterReflections() {
+    const footer = document.getElementById('winter-footer');
+    if (!footer || footer.dataset.mirror === 'true') return;
+    footer.dataset.mirror = 'true';
+
+    footer.querySelectorAll('.scene-item:not(.scene-tree--far)').forEach(item => {
+        const reflection = item.cloneNode(true);
+        reflection.classList.add('scene-reflection');
+        reflection.setAttribute('aria-hidden', 'true');
+        item.after(reflection);
     });
 }

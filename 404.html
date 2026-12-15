@@ -121,9 +121,10 @@
     </main>
 
             <footer>
-        <p>&copy; 2026 Mini Viperr. <span{span_attrs}>Все права защищены.</span></p>
+        <p>&copy; 2026 Mini Viperr. <span id="t-footer">Все права защищены.</span></p>
 
         <div id="winter-footer" style="display: none;" aria-hidden="true">
+            <div class="scene-sky-glow" aria-hidden="true"></div>
             <svg class="scene-defs" width="0" height="0" aria-hidden="true">
                 <defs>
                     <linearGradient id="sceneTreeGrad" x1="0" y1="0" x2="0" y2="1">
@@ -157,7 +158,7 @@
 
         <div class="scene-item scene-tree scene-tree--far scene-tree--far-left">
             <svg viewBox="0 0 180 260" class="tree-art" focusable="false">
-              <ellipse cx="90" cy="247" rx="62" ry="11" fill="rgba(2,6,23,0.45)"/>
+              <ellipse cx="90" cy="247" rx="62" ry="11" fill="rgba(23,42,70,0.26)"/>
               <rect x="80" y="218" width="20" height="32" rx="4" fill="#4a2c12"/>
               <path d="M90,152 L14,236 L166,236 Z" fill="url(#sceneTreeGrad)"/>
               <path d="M90,152 L166,236 L90,236 Z" fill="#022c22" opacity="0.32"/>
@@ -204,7 +205,7 @@
         </div>
         <div class="scene-item scene-tree scene-tree--far scene-tree--far-right">
             <svg viewBox="0 0 180 260" class="tree-art" focusable="false">
-              <ellipse cx="90" cy="247" rx="62" ry="11" fill="rgba(2,6,23,0.45)"/>
+              <ellipse cx="90" cy="247" rx="62" ry="11" fill="rgba(23,42,70,0.26)"/>
               <rect x="80" y="218" width="20" height="32" rx="4" fill="#4a2c12"/>
               <path d="M90,152 L14,236 L166,236 Z" fill="url(#sceneTreeGrad)"/>
               <path d="M90,152 L166,236 L90,236 Z" fill="#022c22" opacity="0.32"/>
@@ -251,7 +252,7 @@
         </div>
         <div class="scene-item scene-tree scene-tree--left">
             <svg viewBox="0 0 180 260" class="tree-art" focusable="false">
-              <ellipse cx="90" cy="247" rx="62" ry="11" fill="rgba(2,6,23,0.45)"/>
+              <ellipse cx="90" cy="247" rx="62" ry="11" fill="rgba(23,42,70,0.26)"/>
               <rect x="80" y="218" width="20" height="32" rx="4" fill="#4a2c12"/>
               <path d="M90,152 L14,236 L166,236 Z" fill="url(#sceneTreeGrad)"/>
               <path d="M90,152 L166,236 L90,236 Z" fill="#022c22" opacity="0.32"/>
@@ -308,7 +309,7 @@
                   <stop offset="100%" stop-color="#0f172a"/>
                 </linearGradient>
               </defs>
-              <ellipse cx="90" cy="228" rx="62" ry="10" fill="rgba(2,6,23,0.45)"/>
+              <ellipse cx="90" cy="228" rx="62" ry="10" fill="rgba(23,42,70,0.26)"/>
               <circle cx="90" cy="180" r="48" fill="url(#sceneSnowGrad)"/>
               <circle cx="90" cy="118" r="36" fill="url(#sceneSnowGrad)"/>
               <circle cx="90" cy="64" r="28" fill="url(#sceneSnowGrad)"/>
@@ -348,7 +349,7 @@
         </div>
         <div class="scene-item scene-tree scene-tree--right">
             <svg viewBox="0 0 180 260" class="tree-art" focusable="false">
-              <ellipse cx="90" cy="247" rx="62" ry="11" fill="rgba(2,6,23,0.45)"/>
+              <ellipse cx="90" cy="247" rx="62" ry="11" fill="rgba(23,42,70,0.26)"/>
               <rect x="80" y="218" width="20" height="32" rx="4" fill="#4a2c12"/>
               <path d="M90,152 L14,236 L166,236 Z" fill="url(#sceneTreeGrad)"/>
               <path d="M90,152 L166,236 L90,236 Z" fill="#022c22" opacity="0.32"/>
@@ -394,16 +395,59 @@
 
         </div>
 
-            <svg class="scene-front" viewBox="0 0 1440 200" preserveAspectRatio="none">
-                <path fill="#c7d6e8" opacity="0.9" d="M0,150 C110,132 220,158 340,164 C460,170 560,140 680,146 C800,152 900,176 1020,172 C1140,168 1300,142 1440,154 L1440,200 L0,200 Z"/>
-                <path fill="url(#sceneGroundGrad)" d="M0,176 C110,164 220,184 340,186 C460,188 560,166 680,170 C800,174 900,192 1020,189 C1140,186 1300,166 1440,176 L1440,200 L0,200 Z"/>
+            <svg class="scene-front" viewBox="0 0 1440 220" preserveAspectRatio="none">
+                <defs>
+                    <linearGradient id="sceneBankGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#fbfdff"/>
+                        <stop offset="52%" stop-color="#e3edf9"/>
+                        <stop offset="100%" stop-color="#c6d6e8"/>
+                    </linearGradient>
+                    <linearGradient id="sceneIceGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#a9cdea"/>
+                        <stop offset="14%" stop-color="#6b9fd0"/>
+                        <stop offset="44%" stop-color="#2e578c"/>
+                        <stop offset="72%" stop-color="#122a47"/>
+                        <stop offset="100%" stop-color="#06101f"/>
+                    </linearGradient>
+                    <linearGradient id="sceneShoreGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#04101f" stop-opacity="0.5"/>
+                        <stop offset="45%" stop-color="#04101f" stop-opacity="0.22"/>
+                        <stop offset="100%" stop-color="#04101f" stop-opacity="0"/>
+                    </linearGradient>
+                    <linearGradient id="sceneSheenGrad" x1="0" y1="0" x2="1" y2="0.7">
+                        <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+                        <stop offset="36%" stop-color="#e0f2fe" stop-opacity="0.16"/>
+                        <stop offset="50%" stop-color="#ffffff" stop-opacity="0.05"/>
+                        <stop offset="74%" stop-color="#ffffff" stop-opacity="0"/>
+                    </linearGradient>
+                    <radialGradient id="sceneIceGlow" cx="50%" cy="0%" r="80%">
+                        <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.38"/>
+                        <stop offset="55%" stop-color="#38bdf8" stop-opacity="0.09"/>
+                        <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+                    </radialGradient>
+                </defs>
+                <path fill="url(#sceneBankGrad)" opacity="0.97" d="M0,38 C110,22 220,46 340,50 C460,54 560,28 680,34 C800,40 900,62 1020,58 C1140,54 1300,30 1440,40 L1440,220 L0,220 Z"/>
+                <path fill="url(#sceneIceGrad)" d="M0,62 C110,48 220,72 340,76 C460,80 560,56 680,62 C800,68 900,88 1020,84 C1140,80 1300,58 1440,66 L1440,220 L0,220 Z"/>
+                <path fill="url(#sceneShoreGrad)" d="M0,62 C110,48 220,72 340,76 C460,80 560,56 680,62 C800,68 900,88 1020,84 C1140,80 1300,58 1440,66 L1440,120 L0,120 Z"/>
+                <path fill="url(#sceneSheenGrad)" d="M0,62 C110,48 220,72 340,76 C460,80 560,56 680,62 C800,68 900,88 1020,84 C1140,80 1300,58 1440,66 L1440,220 L0,220 Z"/>
+                <ellipse cx="404" cy="62" rx="300" ry="44" fill="url(#sceneIceGlow)"/>
+                <g stroke="#dbeafe" stroke-opacity="0.32" stroke-width="1.8" stroke-linecap="round" fill="none">
+                    <path d="M150,118 Q330,108 510,120"/>
+                    <path d="M560,146 Q760,134 960,148"/>
+                    <path d="M260,184 Q480,172 700,186"/>
+                    <path d="M830,196 Q1030,184 1230,198"/>
+                    <path d="M640,100 Q700,98 760,104"/>
+                    <path d="M960,120 Q1060,116 1160,124"/>
+                </g>
                 <g class="scene-sparkles" fill="#ffffff" opacity="0.9">
-                    <circle cx="180" cy="188" r="1.6"/>
-                    <circle cx="330" cy="180" r="1.2"/>
-                    <circle cx="520" cy="190" r="1.5"/>
-                    <circle cx="760" cy="184" r="1.3"/>
-                    <circle cx="980" cy="192" r="1.6"/>
-                    <circle cx="1230" cy="184" r="1.2"/>
+                    <circle cx="190" cy="140" r="1.6"/>
+                    <circle cx="420" cy="108" r="1.2"/>
+                    <circle cx="610" cy="168" r="1.5"/>
+                    <circle cx="780" cy="118" r="1.3"/>
+                    <circle cx="980" cy="176" r="1.6"/>
+                    <circle cx="1210" cy="132" r="1.2"/>
+                    <circle cx="700" cy="196" r="1.1"/>
+                    <circle cx="1330" cy="168" r="1.3"/>
                 </g>
             </svg>
         </div>
@@ -434,6 +478,7 @@
             initCustomCursor();
             initParticles();
             initNewYearToggle();
+            initWinterReflections();
             initKonamiCode();
 
             setTimeout(() => {
@@ -774,6 +819,18 @@
                     winterFooter.style.display = 'none';
                     newYearToggle.innerText = '🎄';
                 }
+            });
+        }
+        function initWinterReflections() {
+            const footer = document.getElementById('winter-footer');
+            if (!footer || footer.dataset.mirror === 'true') return;
+            footer.dataset.mirror = 'true';
+
+            footer.querySelectorAll('.scene-item:not(.scene-tree--far)').forEach(item => {
+                const reflection = item.cloneNode(true);
+                reflection.classList.add('scene-reflection');
+                reflection.setAttribute('aria-hidden', 'true');
+                item.after(reflection);
             });
         }
     </script>

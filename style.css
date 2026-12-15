@@ -143,6 +143,17 @@ body.new-year-mode .custom-cursor.hover-active::before {
     transform: translateX(-50%) translateY(0);
 }
 
+/* Крайняя кнопка: подсказка прижата к правому краю, чтобы не было горизонтальной прокрутки */
+.nav-controls #theme-toggle::after {
+    left: auto;
+    right: 0;
+    transform: translateY(10px);
+}
+
+.nav-controls #theme-toggle:hover::after {
+    transform: translateY(0);
+}
+
 .lang-btn::after {
     content: "Сменить язык";
 }
@@ -527,7 +538,7 @@ footer { text-align: center; padding: 2rem; color: var(--text-color); font-size:
 
 footer > p { opacity: 0.65; }
 
-body.new-year-mode footer { padding-bottom: 310px; }
+body.new-year-mode footer { padding-bottom: 455px; }
 
 .btn-link {
     display: inline-flex;
@@ -694,18 +705,65 @@ body.new-year-mode .btn-discord, body.new-year-mode .btn-telegram { background: 
     bottom: 0;
     left: 0;
     width: 100%;
-    height: 300px;
+    height: 430px;
+    --ice-surface: 180px;
     pointer-events: none;
     overflow: hidden;
+    background:
+        radial-gradient(1.6px 1.6px at 12% 12%, rgba(255, 255, 255, 0.75), transparent 100%),
+        radial-gradient(1.2px 1.2px at 33% 6%, rgba(226, 242, 255, 0.6), transparent 100%),
+        radial-gradient(1.8px 1.8px at 58% 10%, rgba(255, 255, 255, 0.7), transparent 100%),
+        radial-gradient(1.1px 1.1px at 81% 7%, rgba(224, 242, 254, 0.55), transparent 100%),
+        radial-gradient(1.4px 1.4px at 67% 26%, rgba(255, 255, 255, 0.5), transparent 100%),
+        radial-gradient(1.1px 1.1px at 24% 32%, rgba(255, 255, 255, 0.45), transparent 100%),
+        radial-gradient(1.5px 1.5px at 91% 30%, rgba(226, 242, 255, 0.5), transparent 100%),
+        radial-gradient(1.2px 1.2px at 44% 19%, rgba(255, 255, 255, 0.4), transparent 100%),
+        linear-gradient(180deg, rgba(6, 13, 26, 0) 0%, rgba(6, 13, 26, 0.26) 52%, rgba(4, 10, 20, 0.78) 100%);
+}
+
+/* Мягкое полярное свечение без жёсткой границы сверху */
+.scene-sky-glow {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(52% 62% at 16% 28%, rgba(45, 212, 191, 0.17), transparent 70%),
+        radial-gradient(50% 58% at 78% 24%, rgba(129, 140, 248, 0.17), transparent 72%),
+        radial-gradient(38% 46% at 48% 34%, rgba(56, 189, 248, 0.08), transparent 74%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.55) 26%, #000 52%);
+    mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.55) 26%, #000 52%);
+}
+
+/* Лунная дорожка на льду */
+#winter-footer::after {
+    content: "";
+    position: absolute;
+    left: calc(27% + 27px);
+    bottom: 0;
+    width: 164px;
+    height: 192px;
+    transform: translateX(-50%);
+    z-index: 6;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse 46% 92% at 50% 0%, rgba(224, 242, 254, 0.7), rgba(125, 211, 252, 0.3) 42%, transparent 78%),
+        repeating-linear-gradient(to bottom, rgba(224, 242, 254, 0.4) 0 2px, transparent 2px 9px);
+    background-blend-mode: screen;
+    -webkit-mask-image: radial-gradient(ellipse 56% 94% at 50% 6%, #000 18%, rgba(0, 0, 0, 0.5) 55%, transparent 88%);
+    mask-image: radial-gradient(ellipse 56% 94% at 50% 6%, #000 18%, rgba(0, 0, 0, 0.5) 55%, transparent 88%);
+    filter: blur(1.2px);
+    opacity: 0.85;
 }
 
 #winter-footer::before {
     content: "";
     position: absolute;
-    top: 24px;
-    right: 11%;
-    width: 58px;
-    height: 58px;
+    top: 20px;
+    left: 27%;
+    right: auto;
+    width: 54px;
+    height: 54px;
     border-radius: 50%;
     background: radial-gradient(circle at 36% 32%, #ffffff, #e0f2fe 55%, #bfdbfe 100%);
     box-shadow: 0 0 36px 10px rgba(186, 230, 253, 0.32), 0 0 90px 30px rgba(56, 189, 248, 0.16);
@@ -719,13 +777,13 @@ body.new-year-mode .btn-discord, body.new-year-mode .btn-telegram { background: 
     left: 0;
     bottom: 0;
     width: 100%;
-    height: 190px;
+    height: 300px;
     z-index: 1;
 }
 
 .scene-item {
     position: absolute;
-    z-index: 2;
+    z-index: 4;
     filter: drop-shadow(0 10px 14px rgba(2, 6, 23, 0.5));
     transform-origin: 50% 100%;
     will-change: transform;
@@ -733,16 +791,16 @@ body.new-year-mode .btn-discord, body.new-year-mode .btn-telegram { background: 
 
 .tree-art, .snowman-art { display: block; width: 100%; height: 100%; overflow: visible; }
 
-.scene-tree { width: 152px; height: 220px; bottom: 26px; }
+.scene-tree { width: 152px; height: 220px; bottom: 180px; }
 .scene-tree--left { left: 9%; animation: tree-sway 7s ease-in-out infinite; }
 .scene-tree--right { right: 9%; animation: tree-sway 7s ease-in-out infinite reverse; }
 
 .scene-tree--far {
     width: 98px;
     height: 142px;
-    bottom: 82px;
+    bottom: 215px;
     opacity: 0.55;
-    z-index: 1;
+    z-index: 2;
     filter: blur(0.5px) drop-shadow(0 6px 10px rgba(2, 6, 23, 0.45));
     animation: tree-sway 9s ease-in-out infinite;
 }
@@ -751,7 +809,7 @@ body.new-year-mode .btn-discord, body.new-year-mode .btn-telegram { background: 
 
 .scene-snowman {
     left: 50%;
-    bottom: 22px;
+    bottom: 176px;
     width: 142px;
     height: 190px;
     margin-left: -71px;
@@ -764,9 +822,34 @@ body.new-year-mode .btn-discord, body.new-year-mode .btn-telegram { background: 
     left: 0;
     bottom: 0;
     width: 100%;
-    height: 132px;
-    z-index: 6;
+    height: 230px;
+    z-index: 5;
+    filter: drop-shadow(0 -10px 26px rgba(125, 211, 252, 0.18));
 }
+
+/* Зеркальные отражения ёлок и снеговика на льду */
+.scene-reflection {
+    top: auto;
+    z-index: 6;
+    opacity: 0.66;
+    transform: scaleY(-0.86) scaleX(1.015);
+    transform-origin: 50% 100%;
+    filter: blur(0.9px) brightness(0.7) saturate(0.92);
+    -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.66) 20%, rgba(0, 0, 0, 0.3) 50%, transparent 78%);
+    mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.66) 20%, rgba(0, 0, 0, 0.3) 50%, transparent 78%);
+    animation: none !important;
+    pointer-events: none;
+}
+
+/* Мерцание огоньков на ёлках */
+.tree-lights circle { animation: tree-light-blink 3.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.tree-lights circle:nth-child(2) { animation-delay: 0.45s; }
+.tree-lights circle:nth-child(3) { animation-delay: 0.9s; }
+.tree-lights circle:nth-child(4) { animation-delay: 1.35s; }
+.tree-lights circle:nth-child(5) { animation-delay: 1.8s; }
+.tree-lights circle:nth-child(6) { animation-delay: 2.25s; }
+.tree-lights circle:nth-child(7) { animation-delay: 2.7s; }
+.tree-lights circle:nth-child(8) { animation-delay: 3.15s; }
 
 .scene-sparkles circle { animation: snow-sparkle 3.2s ease-in-out infinite; }
 .scene-sparkles circle:nth-child(2) { animation-delay: 0.5s; }
@@ -778,6 +861,15 @@ body.new-year-mode .btn-discord, body.new-year-mode .btn-telegram { background: 
 body.new-year-mode footer > p {
     position: relative;
     z-index: 7;
+    display: table;
+    margin: 0 auto;
+    padding: 6px 18px;
+    border-radius: 999px;
+    background: rgba(8, 17, 32, 0.42);
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    opacity: 0.88;
     text-shadow: 0 2px 12px rgba(2, 6, 23, 0.85);
 }
 
@@ -793,6 +885,11 @@ body.new-year-mode footer > p {
 
 @keyframes snow-sparkle {
     0%, 100% { opacity: 0.25; }
+    50% { opacity: 1; }
+}
+
+@keyframes tree-light-blink {
+    0%, 100% { opacity: 0.62; }
     50% { opacity: 1; }
 }
 
@@ -1063,19 +1160,20 @@ input:focus-visible {
     .g-bulb::before { top: -6px; width: 6px; height: 7px; margin-left: -3px; }
     .g-bulb::after { top: 3px; left: 2.5px; width: 2.5px; height: 4px; }
 
-    body.new-year-mode footer { padding-bottom: 240px; }
+    body.new-year-mode footer { padding-bottom: 355px; }
 
-    #winter-footer { height: 240px; }
-    #winter-footer::before { top: 18px; right: 8%; width: 40px; height: 40px; }
-    .scene-hills { height: 150px; }
+    #winter-footer { height: 340px; --ice-surface: 140px; }
+    #winter-footer::before { top: 16px; left: 29%; right: auto; width: 38px; height: 38px; }
+    #winter-footer::after { left: calc(29% + 19px); width: 112px; height: 160px; }
+    .scene-hills { height: 250px; }
 
-    .scene-tree { width: 104px; height: 150px; bottom: 24px; }
+    .scene-tree { width: 104px; height: 150px; bottom: 140px; }
     .scene-tree--left { left: 3%; }
     .scene-tree--right { right: 3%; }
     .scene-tree--far { display: none; }
 
-    .scene-snowman { width: 98px; height: 130px; margin-left: -49px; bottom: 20px; }
-    .scene-front { height: 104px; }
+    .scene-snowman { width: 98px; height: 130px; margin-left: -49px; bottom: 136px; }
+    .scene-front { height: 190px; }
 }
 
 @media (max-width: 430px) {
@@ -1084,3 +1182,114 @@ input:focus-visible {
     .scene-tree--right { right: 1%; }
     .scene-snowman { width: 86px; height: 114px; margin-left: -43px; }
 }
+/* ========================================== */
+/* ЛЕДЯНОЕ ОФОРМЛЕНИЕ И ЗЕРКАЛЬНЫЕ БЛИКИ      */
+/* ========================================== */
+
+body.new-year-mode {
+    background-color: #07101f;
+    background-image:
+        radial-gradient(1.6px 1.6px at 8% 22%, rgba(255, 255, 255, 0.7), transparent 55%),
+        radial-gradient(1.3px 1.3px at 18% 64%, rgba(224, 242, 254, 0.65), transparent 55%),
+        radial-gradient(1.8px 1.8px at 27% 12%, rgba(255, 255, 255, 0.6), transparent 55%),
+        radial-gradient(1.2px 1.2px at 36% 40%, rgba(186, 230, 253, 0.6), transparent 55%),
+        radial-gradient(1.5px 1.5px at 47% 8%, rgba(255, 255, 255, 0.65), transparent 55%),
+        radial-gradient(1.3px 1.3px at 58% 58%, rgba(224, 242, 254, 0.55), transparent 55%),
+        radial-gradient(1.7px 1.7px at 67% 26%, rgba(255, 255, 255, 0.6), transparent 55%),
+        radial-gradient(1.2px 1.2px at 76% 72%, rgba(186, 230, 253, 0.55), transparent 55%),
+        radial-gradient(1.5px 1.5px at 84% 14%, rgba(255, 255, 255, 0.7), transparent 55%),
+        radial-gradient(1.3px 1.3px at 92% 48%, rgba(224, 242, 254, 0.5), transparent 55%),
+        radial-gradient(1.6px 1.6px at 96% 80%, rgba(255, 255, 255, 0.55), transparent 55%),
+        radial-gradient(1.2px 1.2px at 5% 88%, rgba(186, 230, 253, 0.5), transparent 55%),
+        radial-gradient(1250px 560px at 14% -16%, rgba(45, 212, 191, 0.15), transparent 68%),
+        radial-gradient(1000px 480px at 84% -12%, rgba(139, 92, 246, 0.14), transparent 66%),
+        radial-gradient(1100px 540px at 12% -10%, rgba(56, 189, 248, 0.2), transparent 65%),
+        radial-gradient(900px 480px at 88% -4%, rgba(129, 140, 248, 0.18), transparent 62%),
+        radial-gradient(1000px 700px at 50% 120%, rgba(14, 116, 144, 0.26), transparent 70%);
+    background-attachment: fixed;
+}
+
+body.new-year-mode header {
+    background: linear-gradient(180deg, rgba(8, 17, 32, 0.94), rgba(8, 17, 32, 0.72));
+    border-bottom-color: rgba(186, 230, 253, 0.16);
+    box-shadow: 0 10px 40px rgba(2, 6, 23, 0.55);
+}
+
+body.new-year-mode .hero h1 {
+    background: linear-gradient(180deg, #ffffff 5%, #e0f2fe 48%, #7dd3fc 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 6px 22px rgba(56, 189, 248, 0.35));
+}
+
+body.new-year-mode .typewriter-cursor {
+    background-color: #bae6fd;
+    box-shadow: 0 0 12px rgba(125, 211, 252, 0.8);
+}
+
+body.new-year-mode .hero p { color: #cbd5e1; }
+
+body.new-year-mode .hero,
+body.new-year-mode .card,
+body.new-year-mode .stat-card {
+    background:
+        linear-gradient(155deg, rgba(224, 242, 254, 0.11) 0%, rgba(56, 189, 248, 0.05) 32%, rgba(15, 23, 42, 0.55) 72%, rgba(7, 16, 31, 0.78) 100%);
+    border-color: rgba(186, 230, 253, 0.22);
+    box-shadow: 0 24px 60px rgba(2, 6, 23, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 0 70px rgba(56, 189, 248, 0.05);
+}
+
+body.new-year-mode .hero::after,
+body.new-year-mode .card::after,
+body.new-year-mode .stat-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(115deg, transparent 28%, rgba(255, 255, 255, 0.12) 43%, rgba(224, 242, 254, 0.05) 50%, transparent 64%);
+    background-size: 200% 200%;
+    background-position: 0% 0%;
+    opacity: 0.8;
+    transition: background-position 1s ease, opacity 0.4s ease;
+}
+
+body.new-year-mode .hero:hover::after,
+body.new-year-mode .card:hover::after,
+body.new-year-mode .stat-card:hover::after {
+    background-position: 100% 100%;
+    opacity: 1;
+}
+
+body.new-year-mode .hero:hover,
+body.new-year-mode .card:hover,
+body.new-year-mode .stat-card:hover {
+    border-color: rgba(125, 211, 252, 0.5);
+    box-shadow: 0 26px 70px rgba(56, 189, 248, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.3), inset 0 0 80px rgba(56, 189, 248, 0.1);
+}
+
+body.new-year-mode .time-box {
+    background: linear-gradient(160deg, rgba(224, 242, 254, 0.14), rgba(10, 22, 40, 0.5));
+    border-color: rgba(186, 230, 253, 0.28);
+    box-shadow: 0 10px 28px rgba(2, 6, 23, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+body.new-year-mode .time-box span {
+    color: #e0f2fe;
+    text-shadow: 0 0 18px rgba(125, 211, 252, 0.6);
+}
+
+body.new-year-mode .time-box p { color: #bae6fd; opacity: 0.78; }
+
+body.new-year-mode .site-image {
+    border: 1px solid rgba(186, 230, 253, 0.22);
+    box-shadow: 0 12px 30px rgba(2, 6, 23, 0.55), 0 0 0 1px rgba(56, 189, 248, 0.06);
+}
+
+body.new-year-mode .site-image:hover {
+    box-shadow: 0 18px 42px rgba(56, 189, 248, 0.22), 0 0 0 1px rgba(125, 211, 252, 0.35);
+    transform: translateY(-3px) scale(1.03);
+}
+
+body.new-year-mode footer > p { color: #cbd5e1; }
