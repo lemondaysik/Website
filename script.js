@@ -1,6 +1,10 @@
 const discordLink = "https://discord.gg/zQUdWaAyV5"; 
 const telegramLink = "https://t.me/miniviperr_bot";        
 const donateTgLink = "https://t.me/miniviperr";
+const discordInviteCode = "zQUdWaAyV5";
+
+let liveDiscord = null;
+let liveDiscordOffline = false;
 
 document.addEventListener("DOMContentLoaded", () => {
     document.getElementById('link-discord').href = discordLink;
@@ -151,6 +155,13 @@ document.addEventListener("DOMContentLoaded", () => {
     init3DTilt();
     initKonamiCode();
     startNewYearTimer();
+    initPWA();
+    initLiveStatus();
+
+    const startPage = new URLSearchParams(window.location.search).get('page');
+    if (startPage === 'important' || startPage === 'donate') {
+        showPage(startPage);
+    }
 
     setTimeout(() => {
         const newYearToggle = document.getElementById('newyear-toggle');
@@ -199,8 +210,13 @@ const translations = {
         homeTitle: "Добро пожаловать!",
         homeDesc: "Этот сайт перенаправит вас на Discord сервер создателей сайта и бота для Telegram.",
         statServers: "1", statServersDesc: "Сервер",
-        statUsers: "3", statUsersDesc: "Пользователя",
+        statUsers: "12", statUsersDesc: "Участников",
         statUptime: "99.9%", statUptimeDesc: "Аптайм",
+        liveOnline: "онлайн",
+        liveMembers: "участников",
+        liveUpdated: "обновлено в",
+        liveOffline: "офлайн",
+        liveJoin: "Присоединиться",
         importantTitle: "Важные ссылки",
         importantDesc: "Здесь вы можете найти наши основные проекты.",
         discordDesc: "По ссылке ниже вы сможете перейти на Discord сервер создателей.",
@@ -217,8 +233,13 @@ const translations = {
         homeTitle: "Welcome!",
         homeDesc: "This website will redirect you to the Discord server of the creators and a Telegram bot.",
         statServers: "1", statServersDesc: "Server",
-        statUsers: "3", statUsersDesc: "Users",
+        statUsers: "12", statUsersDesc: "Members",
         statUptime: "99.9%", statUptimeDesc: "Uptime",
+        liveOnline: "online",
+        liveMembers: "members",
+        liveUpdated: "updated at",
+        liveOffline: "offline",
+        liveJoin: "Join",
         importantTitle: "Important Links",
         importantDesc: "Here you can find our main projects.",
         discordDesc: "You can use the link below to join the creators' Discord server.",
@@ -253,7 +274,7 @@ function setLang(lang) {
 
     document.getElementById('t-stat-servers').innerText = translations[lang].statServers;
     document.getElementById('t-stat-servers-desc').innerText = translations[lang].statServersDesc;
-    document.getElementById('t-stat-users').innerText = translations[lang].statUsers;
+    document.getElementById('t-stat-users').innerText = liveDiscord ? String(liveDiscord.members) : translations[lang].statUsers;
     document.getElementById('t-stat-users-desc').innerText = translations[lang].statUsersDesc;
     document.getElementById('t-stat-uptime').innerText = translations[lang].statUptime;
     document.getElementById('t-stat-uptime-desc').innerText = translations[lang].statUptimeDesc;
@@ -271,6 +292,14 @@ function setLang(lang) {
     document.getElementById('lang-ru').classList.remove('active-lang');
     document.getElementById('lang-en').classList.remove('active-lang');
     document.getElementById('lang-' + lang).classList.add('active-lang');
+
+    const liveOnlineLabel = document.getElementById('t-live-online');
+    if (liveOnlineLabel) {
+        liveOnlineLabel.innerText = translations[lang].liveOnline;
+        document.getElementById('t-live-members').innerText = translations[lang].liveMembers;
+        document.getElementById('t-live-join').innerText = translations[lang].liveJoin;
+        renderLiveStatus();
+    }
 }
 
 function startTypewriter(lang = 'ru') {
@@ -720,4 +749,137 @@ function initWinterReflections() {
         reflection.setAttribute('aria-hidden', 'true');
         item.after(reflection);
     });
+}
+
+/* PWA: установка приложения и офлайн-режим */
+function initPWA() {
+    const installBtn = document.getElementById('install-app');
+    let deferredPrompt = null;
+
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+            navigator.serviceWorker.register('sw.js').catch(() => {});
+        });
+    }
+
+    window.addEventListener('beforeinstallprompt', (event) => {
+        event.preventDefault();
+        deferredPrompt = event;
+        if (installBtn) installBtn.classList.add('show');
+    });
+
+    if (installBtn) {
+        installBtn.addEventListener('click', async () => {
+            if (!deferredPrompt) return;
+            deferredPrompt.prompt();
+            try {
+                await deferredPrompt.userChoice;
+            } catch (error) {
+                /* пользователь закрыл диалог — ничего страшного */
+            }
+            deferredPrompt = null;
+            installBtn.classList.remove('show');
+        });
+    }
+
+    window.addEventListener('appinstalled', () => {
+        deferredPrompt = null;
+        if (installBtn) installBtn.classList.remove('show');
+    });
+}
+
+/* Живой статус Discord: онлайн и число участников */
+function initLiveStatus() {
+    if (!document.getElementById('live-status')) return;
+
+    const cached = readLiveCache();
+    if (cached) {
+        liveDiscord = cached;
+        renderLiveStatus();
+    }
+
+    loadLiveStatus();
+    setInterval(() => {
+        if (!document.hidden) loadLiveStatus();
+    }, 120000);
+
+    window.addEventListener('online', loadLiveStatus);
+    window.addEventListener('offline', () => {
+        liveDiscordOffline = true;
+        renderLiveStatus();
+    });
+}
+
+function readLiveCache() {
+    try {
+        const raw = localStorage.getItem('mv.discord.status');
+        if (!raw) return null;
+        const data = JSON.parse(raw);
+        if (data && Number.isFinite(data.members) && Number.isFinite(data.online)) return data;
+    } catch (error) {
+        /* localStorage может быть недоступен */
+    }
+    return null;
+}
+
+async function loadLiveStatus() {
+    try {
+        const response = await fetch(
+            'https://discord.com/api/v10/invites/' + discordInviteCode + '?with_counts=true&with_expiration=true',
+            { cache: 'no-store' }
+        );
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+
+        const data = await response.json();
+        if (typeof data.approximate_member_count !== 'number') throw new Error('Bad payload');
+
+        liveDiscord = {
+            online: typeof data.approximate_presence_count === 'number' ? data.approximate_presence_count : 0,
+            members: data.approximate_member_count,
+            ts: Date.now()
+        };
+        liveDiscordOffline = false;
+
+        try {
+            localStorage.setItem('mv.discord.status', JSON.stringify(liveDiscord));
+        } catch (error) {
+            /* кэш не обязателен */
+        }
+    } catch (error) {
+        liveDiscordOffline = true;
+        if (!liveDiscord) liveDiscord = readLiveCache();
+    }
+
+    renderLiveStatus();
+}
+
+function renderLiveStatus() {
+    const onlineEl = document.getElementById('live-online');
+    if (!onlineEl) return;
+
+    const lang = document.getElementById('lang-ru').classList.contains('active-lang') ? 'ru' : 'en';
+    const tr = translations[lang];
+    const isOffline = liveDiscordOffline || !navigator.onLine;
+
+    onlineEl.textContent = liveDiscord ? String(liveDiscord.online) : '—';
+    document.getElementById('live-members').textContent = liveDiscord ? String(liveDiscord.members) : '—';
+
+    const dot = document.getElementById('live-dot');
+    if (dot) dot.classList.toggle('is-offline', isOffline);
+
+    const updated = document.getElementById('live-updated');
+    if (updated) {
+        if (liveDiscord) {
+            const time = new Date(liveDiscord.ts).toLocaleTimeString(
+                lang === 'ru' ? 'ru-RU' : 'en-GB',
+                { hour: '2-digit', minute: '2-digit' }
+            );
+            updated.textContent = (isOffline ? tr.liveOffline + ' · ' : '') + tr.liveUpdated + ' ' + time;
+        } else {
+            updated.textContent = isOffline ? tr.liveOffline : '';
+        }
+    }
+
+    const usersCard = document.getElementById('t-stat-users');
+    if (usersCard && liveDiscord) usersCard.textContent = String(liveDiscord.members);
 }

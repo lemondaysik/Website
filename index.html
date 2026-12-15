@@ -12,6 +12,12 @@
     <meta property="og:type" content="website">
 
     <link rel="icon" href="images/images12333.jpg" type="image/jpeg">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#07101f">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Mini Viperr">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -48,6 +54,7 @@
                     </div>
                 </div>
 
+                <button id="install-app" type="button" title="Установить приложение" aria-label="Установить приложение">📲</button>
                 <button id="newyear-toggle" title="Новогодний режим">🎄</button>
                 <button id="particle-toggle" title="Сменить эффект фона">❄️</button>
                 <button id="theme-toggle" title="Сменить тему">🌙</button>
@@ -102,13 +109,23 @@
                         <p id="t-stat-servers-desc">Сервер</p>
                     </div>
                     <div class="stat-card">
-                        <h2 id="t-stat-users">3</h2>
-                        <p id="t-stat-users-desc">Пользователя</p>
+                        <h2 id="t-stat-users">12</h2>
+                        <p id="t-stat-users-desc">Участников</p>
                     </div>
                     <div class="stat-card">
                         <h2 id="t-stat-uptime">99.9%</h2>
                         <p id="t-stat-uptime-desc">Аптайм</p>
                     </div>
+                </div>
+
+                <div class="live-status reveal" id="live-status" aria-live="polite">
+                    <span class="live-dot" id="live-dot" aria-hidden="true"></span>
+                    <span class="live-brand">Discord</span>
+                    <span class="live-item"><strong id="live-online">—</strong> <span id="t-live-online">онлайн</span></span>
+                    <span class="live-sep" aria-hidden="true"></span>
+                    <span class="live-item"><strong id="live-members">—</strong> <span id="t-live-members">участников</span></span>
+                    <span class="live-updated" id="live-updated"></span>
+                    <a class="live-link" id="t-live-join" href="https://discord.gg/zQUdWaAyV5" target="_blank" rel="noopener">Присоединиться</a>
                 </div>
             </section>
         </div>
